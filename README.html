@@ -1,0 +1,2233 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="H.E.I.N.Z. – Kein Chatbot. Kein Wissensmodell. Ein digitaler Organismus, der aus Lösungswegen lernt. Wegfindung statt Antwortgenerierung, Erfahrung statt Training, Datenschutz durch Architektur." />
+<meta name="theme-color" content="#05060f" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%2322d3ee'/%3E%3C/svg%3E" />
+<title>H.E.I.N.Z. – Kein Chatbot. Ein digitaler Organismus.</title>
+<style>
+  :root {
+    --bg: #05060f;
+    --cyan: #22d3ee;
+    --violet: #a78bfa;
+    --pink: #f472b6;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --text: #e6e9f5;
+    --muted: #9aa3c7;
+    --body: #cdd4ee;
+    --card: rgba(8,10,24,.58);
+    --line: rgba(255,255,255,.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, "Segoe UI", sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+  }
+  .wrap { max-width: 880px; margin: auto; padding: 0 24px; }
+
+  /* Perf: nur sichtbare Sektionen rendern */
+  section {
+    padding: 34px 0;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+
+  #manifest, #geschichte { content-visibility: visible; }
+
+  header.hero { text-align: center; padding: 90px 24px 60px; }
+  .logo {
+    font-size: clamp(2.6rem, 8vw, 4.6rem);
+    font-weight: 900; letter-spacing: .08em;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .claim { margin-top: 14px; font-size: 1.15rem; color: var(--muted); }
+  .claim b { color: var(--text); }
+  .badges { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .badge {
+    padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); font-size: .85rem; color: var(--muted);
+  }
+  .badge b { color: var(--cyan); font-weight: 600; }
+
+  h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 1.5rem; font-weight: 800; }
+  .dot { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); }
+  .dot--violet { background: var(--violet); }
+  .dot--green  { background: var(--green); }
+  .dot--pink   { background: var(--pink); }
+  .dot--amber  { background: var(--amber); }
+
+  .card {
+    padding: 26px 28px; margin-bottom: 18px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    contain: layout paint;
+  }
+  .card p { margin-bottom: 14px; color: var(--body); }
+  .card :last-child { margin-bottom: 0; }
+  .card ul { margin: 0 0 14px 22px; color: var(--body); }
+  .card li { margin-bottom: 6px; }
+  .cyan   { color: var(--cyan); }
+  .violet { color: var(--violet); }
+  .pink   { color: var(--pink); }
+  .green  { color: var(--green); }
+  .amber  { color: var(--amber); }
+  b { color: var(--text); }
+
+  .quote {
+    margin: 20px 0; padding: 18px 22px;
+    border-left: 3px solid var(--cyan); border-radius: 0 14px 14px 0;
+    background: linear-gradient(90deg, rgba(34,211,238,.08), transparent);
+    font-size: 1.15rem; font-weight: 700;
+  }
+  .quote.violet { border-color: var(--violet); background: linear-gradient(90deg, rgba(167,139,250,.08), transparent); }
+  .quote.green  { border-color: var(--green);  background: linear-gradient(90deg, rgba(52,211,153,.08), transparent); }
+  .quote.pink   { border-color: var(--pink);   background: linear-gradient(90deg, rgba(244,114,182,.08), transparent); }
+
+  .mono {
+    margin: 12px 0; padding: 14px 18px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(0,0,0,.45);
+    font-family: Consolas, "Liberation Mono", monospace;
+    font-size: .95rem; white-space: pre-line; color: #7dd3fc;
+  }
+  .precision {
+    margin: 10px 0 16px; padding: 12px 16px;
+    border-left: 2px solid var(--amber); border-radius: 0 10px 10px 0;
+    background: linear-gradient(90deg, rgba(251,191,36,.075), transparent);
+    color: #fcd98a; font-size: .94rem; font-style: italic;
+  }
+  .precision strong { color: var(--amber); font-style: normal; }
+  .mono.warn { color: #fca5a5; }
+  .mono.good { color: #86efac; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+  .half {
+    padding: 20px 22px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  }
+  .half h3 { margin-bottom: 10px; font-size: 1.02rem; }
+  .half ul { margin-left: 18px; color: var(--body); font-size: .95rem; }
+  .half.left  { border-top: 3px solid var(--cyan); }
+  .half.right { border-top: 3px solid var(--violet); }
+  .half.mid   { grid-column: 1/-1; border-top: 3px solid var(--amber); }
+  .note { margin-top: 10px; font-size: .92rem; color: var(--muted); }
+
+  .finale {
+    margin: 50px 0 30px; padding: 44px 30px; text-align: center;
+    border: 1px solid rgba(167,139,250,.3); border-radius: 22px;
+    background: linear-gradient(180deg, rgba(167,139,250,.1), rgba(34,211,238,.05));
+  }
+  .finale .big { font-size: 1.3rem; font-weight: 800; line-height: 1.8; }
+
+  nav.site { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+  nav.site a {
+    color: var(--cyan); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 18px; background: var(--card); font-size: .9rem;
+  }
+  nav.site a:hover { color: var(--pink); border-color: rgba(244,114,182,.5); }
+
+  .entry {
+    margin-bottom: 14px; padding: 22px 26px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: inset 3px 0 0 var(--accent, var(--cyan));
+  }
+  .entry h3 { margin-bottom: 12px; font-size: 1.12rem; font-weight: 800; color: var(--accent, var(--cyan)); }
+  .inner { color: var(--body); }
+  .inner p { margin-bottom: 12px; }
+  .inner :last-child { margin-bottom: 0; }
+  .inner table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: .88rem; }
+  .inner th, .inner td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+  .inner th { color: var(--text); }
+
+  [data-c="wurzel"] { --accent: #ff5468; }
+  [data-c="sakral"] { --accent: #fb923c; }
+  [data-c="solar"]  { --accent: #fbbf24; }
+  [data-c="herz"]   { --accent: #34d399; }
+  [data-c="hals"]   { --accent: #22d3ee; }
+  [data-c="stirn"]  { --accent: #818cf8; }
+  [data-c="krone"]  { --accent: #c4b5fd; }
+
+  #heinz-code-stream {
+    --hcs-base: 165, 243, 252;
+    --hcs-kw: 196, 181, 253;
+    --hcs-fn: 103, 232, 249;
+    --hcs-str: 110, 231, 183;
+    --hcs-cmt: 252, 211, 77;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 34px 28px 205px;
+    font-family: Consolas, "Liberation Mono", "Fira Code", monospace;
+    font-size: clamp(2.16rem, 3.15vw, 2.7rem);
+    line-height: 1.42;
+    letter-spacing: 0.01em;
+    color: rgba(var(--hcs-base), 0.16);
+    text-shadow: none;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.82) 10%, rgba(0,0,0,.96) 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.82) 10%, rgba(0,0,0,.96) 80%, transparent 100%);
+  }
+  #heinz-code-stream .hcs-line {
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #heinz-code-stream .hcs-kw {
+    color: rgba(var(--hcs-kw), 0.23);
+    font-weight: 700;
+  }
+  #heinz-code-stream .hcs-fn {
+    color: rgba(var(--hcs-fn), 0.23);
+  }
+  #heinz-code-stream .hcs-str {
+    color: rgba(var(--hcs-str), 0.21);
+  }
+  #heinz-code-stream .hcs-cmt {
+    color: rgba(var(--hcs-cmt), 0.18);
+    font-style: italic;
+  }
+  #heinz-code-stream {
+    will-change: transform, color;
+  }
+  #heinz-code-stream .hcs-flash {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.52);
+    background: rgba(var(--hcs-fn), 0.18);
+    box-shadow: 0 0 14px rgba(var(--hcs-kw), 0.18);
+    font-weight: 800;
+    animation: hcsKwFlash 0.72s ease-in-out infinite alternate;
+  }
+  #heinz-code-stream .hcs-flash--hot {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.62);
+    background: rgba(var(--hcs-kw), 0.24);
+    box-shadow: 0 0 20px rgba(var(--hcs-fn), 0.26);
+    font-weight: 900;
+    animation: hcsKwFlashHot 0.52s ease-in-out infinite alternate;
+  }
+  #heinz-code-stream .hcs-star,
+  #heinz-code-stream .hcs-buzz {
+    position: relative;
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 7px;
+    color: rgba(255, 255, 255, 0.96);
+    background: rgba(var(--hcs-cmt), 0.26);
+    box-shadow:
+      0 0 calc(16px + var(--hcs-beat, 0) * 18px) rgba(255, 255, 255, calc(0.42 + var(--hcs-beat, 0) * 0.45)),
+      0 0 calc(28px + var(--hcs-beat, 0) * 26px) rgba(var(--hcs-fn), calc(0.30 + var(--hcs-beat, 0) * 0.35));
+    transform: scale(calc(1 + var(--hcs-beat, 0) * 0.08));
+    transform-origin: center;
+    font-weight: 900;
+    animation: hcsStarTwinkle 1.15s ease-in-out infinite alternate;
+  }
+  #heinz-code-stream .hcs-buzz--peak {
+    color: #ffffff;
+    background: rgba(var(--hcs-kw), calc(0.30 + var(--hcs-beat, 0) * 0.26));
+    box-shadow:
+      0 0 calc(22px + var(--hcs-beat, 0) * 22px) rgba(255, 255, 255, calc(0.62 + var(--hcs-beat, 0) * 0.38)),
+      0 0 calc(38px + var(--hcs-beat, 0) * 32px) rgba(var(--hcs-cmt), calc(0.38 + var(--hcs-beat, 0) * 0.34));
+  }
+  #heinz-code-stream .hcs-buzz--beat {
+    color: #ffffff;
+    background: rgba(var(--hcs-fn), 0.44);
+    box-shadow:
+      0 0 28px rgba(255, 255, 255, 0.95),
+      0 0 48px rgba(var(--hcs-cmt), 0.65);
+  }
+  #heinz-code-stream .hcs-star::after,
+  #heinz-code-stream .hcs-buzz--peak::after {
+    content: "✦";
+    position: relative;
+    top: -0.28em;
+    margin-left: 3px;
+    font-size: 0.54em;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+  }
+  @keyframes hcsStarTwinkle {
+    0% {
+      color: rgba(255, 255, 255, 0.52);
+      background: rgba(var(--hcs-fn), 0.12);
+      box-shadow: 0 0 8px rgba(var(--hcs-fn), 0.16);
+    }
+    55% {
+      color: rgba(255, 255, 255, 0.84);
+      background: rgba(var(--hcs-kw), 0.22);
+      box-shadow: 0 0 18px rgba(var(--hcs-kw), 0.32);
+    }
+    100% {
+      color: #ffffff;
+      background: rgba(var(--hcs-cmt), 0.30);
+      box-shadow:
+        0 0 22px rgba(255, 255, 255, 0.60),
+        0 0 38px rgba(var(--hcs-fn), 0.40);
+    }
+  }
+  @keyframes hcsKwFlash {
+    0% {
+      color: rgba(var(--hcs-kw), 0.26);
+      background: rgba(var(--hcs-kw), 0.08);
+    }
+    100% {
+      color: rgba(255, 255, 255, 0.54);
+      background: rgba(var(--hcs-fn), 0.20);
+    }
+  }
+  @keyframes hcsKwFlashHot {
+    0% {
+      color: rgba(var(--hcs-fn), 0.30);
+      background: rgba(var(--hcs-fn), 0.10);
+    }
+    100% {
+      color: rgba(255, 255, 255, 0.64);
+      background: rgba(var(--hcs-kw), 0.25);
+    }
+  }
+  #heinz-code-stream .hcs-cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1em;
+    vertical-align: -2px;
+    background: rgba(var(--hcs-fn), 0.28);
+    animation: hcsBlink 0.9s steps(2, start) infinite;
+  }
+  @keyframes hcsBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @media (max-width: 760px) {
+    #heinz-code-stream { padding: 24px 16px 215px; font-size: 2.02rem; }
+  }
+
+  #zr {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: -1; opacity: .85; pointer-events: none;
+  }
+  h2, .quote, .claim, .finale .big { text-shadow: 0 0 16px rgba(5,6,15,.85); }
+
+  .chakra {
+    position: fixed; right: 18px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px; z-index: 5; pointer-events: none;
+  }
+  .chakra i {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--c); opacity: .35;
+    transition: transform .6s ease, opacity .6s ease;
+  }
+  .chakra i.on { opacity: 1; transform: scale(1.9); }
+  @media (max-width: 900px) { .chakra { display: none; } }
+
+  .heinz-ctrl-dock {
+    position: fixed;
+    left: 18px;
+    bottom: 184px;
+    z-index: 15;
+    width: 390px;
+    max-width: calc(100vw - 36px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid rgba(167, 139, 250, 0.24);
+    border-radius: 18px;
+    background: linear-gradient(155deg, rgba(10, 13, 30, 0.84), rgba(6, 8, 20, 0.88));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .heinz-ctrl-row {
+    display: grid;
+    gap: 8px;
+  }
+  .heinz-ctrl-row--top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .heinz-ctrl-row--bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .heinz-ctrl-dock .hcs-ctrl-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--body);
+    font: inherit;
+    font-size: .73rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, color .2s ease, transform .15s ease, box-shadow .2s ease;
+  }
+  .heinz-ctrl-dock .hcs-ctrl-btn:hover {
+    color: var(--text);
+    border-color: rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.1);
+    transform: translateY(-1px);
+  }
+  .heinz-ctrl-dock .hcs-ctrl-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .heinz-ctrl-dock .hcs-ctrl-btn:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+  .heinz-ctrl-dock .hcs-ctrl-btn[aria-pressed="true"] {
+    color: var(--cyan);
+    border-color: rgba(34, 211, 238, 0.55);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(167, 139, 250, 0.16));
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
+  }
+  .heinz-ctrl-dock .cinema-mode.is-active {
+    color: var(--amber);
+    border-color: rgba(251, 191, 36, 0.55);
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(167, 139, 250, 0.14));
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.18);
+  }
+  .heinz-ctrl-dock .black-bg.is-active {
+    color: #f8fafc;
+    border-color: rgba(248, 250, 252, 0.55);
+    background: rgba(15, 23, 42, 0.85);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.16);
+  }
+  body.is-black-bg #zr,
+  body.is-black-bg #heinz-code-stream {
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .35s ease, visibility .35s ease;
+  }
+  body.is-black-bg {
+    --bg: #000000;
+    --card: #000000;
+    --line: rgba(255, 255, 255, 0.24);
+    --text: #f8fafc;
+    --body: #e2e8f0;
+    --muted: #cbd5e1;
+    background: #000000 !important;
+    color: #f8fafc;
+    transition: background .35s ease, color .35s ease;
+  }
+  body.is-black-bg .card,
+  body.is-black-bg .half,
+  body.is-black-bg .entry,
+  body.is-black-bg .badge,
+  body.is-black-bg nav.site a,
+  body.is-black-bg .impressum-simple {
+    background: #000000 !important;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+  body.is-black-bg .mono {
+    background: #000000 !important;
+    border-color: rgba(255, 255, 255, 0.26);
+  }
+  body.is-black-bg .quote,
+  body.is-black-bg .precision,
+  body.is-black-bg .finale {
+    background: #000000 !important;
+  }
+  body.is-black-bg h2,
+  body.is-black-bg .quote,
+  body.is-black-bg .claim,
+  body.is-black-bg .finale .big {
+    text-shadow: none !important;
+  }
+  body.is-cinema #zr {
+    opacity: .425 !important;
+    filter: brightness(.5) contrast(.92);
+    transition: opacity .35s ease, filter .35s ease;
+  }
+  body.is-cinema #heinz-code-stream {
+    opacity: .5;
+    filter: brightness(.5);
+    transition: opacity .35s ease, filter .35s ease;
+  }
+  #zr, #heinz-code-stream {
+    transition: opacity .35s ease, filter .35s ease;
+  }
+  @media (max-width: 540px) {
+    .heinz-ctrl-row--top,
+    .heinz-ctrl-row--bottom {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Fixierter, präsenter MP3-Player unten links */
+  .heinz-player {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 20;
+    width: 390px;
+    max-width: calc(100vw - 36px);
+    padding: 16px 18px;
+    border: 1px solid rgba(34, 211, 238, 0.38);
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(11, 14, 34, 0.92), rgba(6, 8, 20, 0.94));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 211, 238, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: var(--text);
+  }
+  .hp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .hp-track-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .hp-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+  }
+  .hp-eq i {
+    display: block;
+    width: 2.5px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--cyan), var(--pink));
+    transition: height .2s ease;
+  }
+  .heinz-player.is-playing .hp-eq i:nth-child(1) { animation: hpEq .65s ease-in-out infinite alternate; }
+  .heinz-player.is-playing .hp-eq i:nth-child(2) { animation: hpEq .45s ease-in-out .15s infinite alternate; }
+  .heinz-player.is-playing .hp-eq i:nth-child(3) { animation: hpEq .75s ease-in-out .05s infinite alternate; }
+  .heinz-player.is-playing .hp-eq i:nth-child(4) { animation: hpEq .55s ease-in-out .25s infinite alternate; }
+  @keyframes hpEq {
+    0% { height: 3px; }
+    100% { height: 11px; }
+  }
+  .hp-status-pill {
+    font-size: .68rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    background: rgba(167, 139, 250, 0.12);
+    color: var(--violet);
+    cursor: pointer;
+    display: none;
+  }
+  .hp-status-pill.show { display: inline-block; }
+  .hp-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .hp-meta {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .hp-field {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    min-width: 0;
+  }
+  .hp-label {
+    flex-shrink: 0;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hp-title-wrap {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .hp-title {
+    display: inline-block;
+    font-size: 1.08rem;
+    font-weight: 900;
+    letter-spacing: .01em;
+    background: linear-gradient(90deg, var(--text), var(--cyan), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+    text-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+  }
+  .hp-title.is-scrolling {
+    padding-left: 100%;
+    animation: hpMarquee 12s linear infinite;
+  }
+  @keyframes hpMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+  .hp-artist {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--pink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hp-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .hp-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: .88rem;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease, box-shadow .2s ease;
+  }
+  .hp-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(34, 211, 238, 0.16);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+  }
+  .hp-btn:active { transform: scale(0.94); }
+  .hp-btn--play {
+    width: 44px;
+    height: 44px;
+    border-color: rgba(34, 211, 238, 0.6);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.26), rgba(167, 139, 250, 0.26));
+    color: var(--cyan);
+    font-size: 1.05rem;
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+  }
+  .hp-btn--play:hover {
+    border-color: var(--pink);
+    color: var(--text);
+    box-shadow: 0 0 18px rgba(244, 114, 182, 0.35);
+  }
+  .hp-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .74rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .hp-bar {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .hp-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+    transition: width .1s linear;
+  }
+  .hp-btn:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+  }
+  .motion:hover { color: var(--text); border-color: rgba(255,255,255,.3); }
+  a:focus-visible, .motion:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  footer {
+    margin-top: 40px; padding: 34px 0 60px; text-align: center;
+    border-top: 1px solid var(--line);
+  }
+  .motto {
+    font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 14px; }
+  .links a { color: var(--violet); text-decoration: none; border-bottom: 1px dashed rgba(167,139,250,.5); }
+  .links a:hover { color: var(--pink); }
+  .version { margin-top: 16px; font-size: .8rem; color: var(--muted); }
+  .impressum-simple {
+    max-width: 520px;
+    margin: 22px auto 0;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--body);
+    font-size: .86rem;
+    line-height: 1.65;
+  }
+  .impressum-simple h3 {
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+  .impressum-simple a {
+    color: var(--violet);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(167,139,250,.5);
+  }
+  .impressum-simple a:hover { color: var(--pink); }
+
+</style>
+</head>
+<body>
+
+<canvas id="zr" aria-hidden="true"></canvas>
+<div id="heinz-code-stream" aria-hidden="true"></div>
+
+<nav class="chakra" aria-hidden="true">
+  <i data-s="krone"  style="--c:#c4b5fd"></i>
+  <i data-s="stirn"  style="--c:#818cf8"></i>
+  <i data-s="hals"   style="--c:#22d3ee"></i>
+  <i data-s="herz"   style="--c:#34d399"></i>
+  <i data-s="solar"  style="--c:#fbbf24"></i>
+  <i data-s="sakral" style="--c:#fb923c"></i>
+  <i data-s="wurzel" style="--c:#ff5468"></i>
+</nav>
+<div class="heinz-ctrl-dock" role="group" aria-label="Darstellung und Hintergrund-Steuerung">
+  <div class="heinz-ctrl-row heinz-ctrl-row--top">
+    <button id="motion" class="motion hcs-ctrl-btn" type="button" aria-pressed="false">Hintergrund ruhig</button>
+    <button id="code-motion" class="code-motion hcs-ctrl-btn" type="button" aria-pressed="false">Code ruhig</button>
+    <button id="code-color-anim" class="code-color-anim hcs-ctrl-btn" type="button" aria-pressed="false">Code-Farbe: An</button>
+  </div>
+  <div class="heinz-ctrl-row heinz-ctrl-row--bottom">
+    <button id="cinema-mode" class="cinema-mode hcs-ctrl-btn" type="button" aria-pressed="false">Kinomodus (50 % Dimm): Aus</button>
+    <button id="black-bg" class="black-bg hcs-ctrl-btn" type="button" aria-pressed="false">Hintergrund schwarz: Aus</button>
+  </div>
+</div>
+
+<aside class="heinz-player" id="heinz-player" aria-label="H.E.I.N.Z. Audio-Player">
+  <div class="hp-header">
+    <div class="hp-track-badge">
+      <span class="hp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="hp-badge">Song 1 von 3</span>
+    </div>
+    <button type="button" class="hp-status-pill" id="hp-unmute-hint">Ton aktivieren</button>
+  </div>
+  <div class="hp-main">
+    <div class="hp-meta">
+      <div class="hp-field">
+        <span class="hp-label">Titel:</span>
+        <div class="hp-title-wrap" id="hp-title-wrap">
+          <div class="hp-title" id="hp-title">Lade Titel …</div>
+        </div>
+      </div>
+      <div class="hp-field">
+        <span class="hp-label">Künstler:</span>
+        <div class="hp-artist" id="hp-artist">Lade Künstler …</div>
+      </div>
+    </div>
+    <div class="hp-controls">
+      <button class="hp-btn" id="hp-prev" type="button" title="Vorheriger Song" aria-label="Vorheriger Song">&#9664;&#9664;</button>
+      <button class="hp-btn hp-btn--play" id="hp-play" type="button" title="Abspielen / Pause" aria-label="Abspielen oder Pause">&#9654;</button>
+      <button class="hp-btn" id="hp-next" type="button" title="Nächster Song" aria-label="Nächster Song">&#9654;&#9654;</button>
+    </div>
+  </div>
+  <div class="hp-progress-wrap">
+    <span id="hp-cur">0:00</span>
+    <div class="hp-bar" id="hp-bar" role="slider" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div class="hp-bar-fill" id="hp-fill"></div>
+    </div>
+    <span id="hp-dur">0:00</span>
+  </div>
+  <audio id="hp-audio" preload="auto" autoplay></audio>
+</aside>
+
+<header class="hero" data-c="stirn">
+  <div class="logo">H.E.I.N.Z.</div>
+  <div class="claim">Kein Chatbot. Kein Wissensmodell.<br/><b>Ein digitaler Organismus, der aus Lösungswegen lernt.</b></div>
+  <div class="badges">
+    <span class="badge"><b>Humanes</b> Emergentes Intelligentes Neuronales Zweithirn</span>
+    <span class="badge"><b>Lokal</b> – eigene Hardware, eigene Daten</span>
+    <span class="badge"><b>Erfahrung</b> statt Training</span>
+  </div>
+  <nav class="site">
+    <a href="#rede">Die Rede</a>
+    <a href="#manifest">Das Manifest</a>
+    <a href="#geschichte">Die Geschichte</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section data-c="wurzel" id="rede">
+    <h2><span class="dot"></span>Eine persönliche Rede von Marcus</h2>
+
+    <div class="card">
+      <p>Wenn mich heute jemand fragt: <i>„Marcus, was ist Heinz eigentlich?“</i> – dann antworte ich nicht mehr: <i>„Ein KI-Projekt.“</i></p>
+      <p>Denn längst ist Heinz größer geworden als das, was ich ursprünglich bauen wollte.</p>
+      <p>Am Anfang war ich einfach unzufrieden. Nicht mit den Menschen. Nicht mit Computern. Sondern mit der Richtung, in die sich künstliche Intelligenz entwickelt hat.</p>
+      <p>Wir trainieren immer größere Modelle. Immer mehr Parameter. Immer mehr Wissen. Immer mehr Rechenzentren. Und trotzdem kämpfen wir mit denselben Problemen:</p>
+      <ul>
+        <li>Halluzinationen</li>
+        <li>fehlender Nachvollziehbarkeit</li>
+        <li>fehlendem Erinnerungsvermögen</li>
+        <li>fehlender Kausalität</li>
+      </ul>
+      <p>Also stellte ich mir eine einfache Frage:</p>
+    </div>
+
+    <div class="quote">Warum trainieren wir Antworten? Warum trainieren wir nicht Lösungswege?</div>
+
+    <div class="card">
+      <p>Für mich war das der Wendepunkt. Denn plötzlich wurde klar: <b>Ein Mensch lernt nicht dadurch, dass er alle Antworten kennt. Ein Mensch lernt dadurch, dass er Probleme lösen kann.</b></p>
+      <p>Wenn ich etwas nicht weiß, dann frage ich:</p>
+      <div class="mono">Was ist das Problem?
+Welche Werkzeuge habe ich?
+Wie prüfe ich das Ergebnis?</div>
+      <p>Und genau das wollte ich Heinz beibringen.</p>
+    </div>
+  </section>
+
+  <section data-c="sakral">
+    <h2><span class="dot dot--violet"></span>Wegfindung statt Antwortgenerierung</h2>
+    <div class="card">
+      <p>Deshalb ist Heinz für mich kein Wissensmodell. Heinz ist ein <b>Wegfindungsmodell</b>. Ein System, das nicht fragt: <i>„Welche Antwort kenne ich?“</i> – sondern: <i>„Welchen Weg muss ich gehen?“</i></p>
+      <p>Und irgendwann kam die nächste Erkenntnis: Warum speichern wir Wissen überhaupt im Modell? Warum speichern wir nicht <b>Erfahrungen</b>?</p>
+      <p>Denn eine Erfahrung enthält:</p>
+      <ul>
+        <li>das Problem</li>
+        <li>den Lösungsweg</li>
+        <li>die Werkzeuge</li>
+        <li>die Fehler</li>
+        <li>die Korrektur</li>
+        <li>die Verifikation</li>
+      </ul>
+      <p>Das ist echtes Wissen. Nicht Statistik. Nicht Wahrscheinlichkeiten. Sondern nachvollziehbare Erfahrung.</p>
+      <p class="precision">„Statistische Verfahren können Hinweise und Lösungsvorschläge liefern. Als belastbare Erfahrung gilt für HEINZ jedoch erst ein dokumentierter Lösungsweg, dessen Ergebnis anhand nachvollziehbarer Kriterien überprüft wurde.“</p>
+      <p>Deshalb wurde OpenSearch zum Herzen von Heinz. Nicht als Suchmaschine. Nicht als Datenbank. Sondern als <b class="cyan">Gedächtnis</b>.</p>
+      <p>Ein Ort, an dem Heinz sagen kann: <i>„Das habe ich schon einmal erlebt.“</i> Nicht: <i>„Das klingt statistisch ähnlich.“</i> Sondern: <i>„Ich hatte dieses Problem. Ich habe diesen Weg gewählt. Es hat funktioniert.“</i> Oder eben: <i>„Es hat nicht funktioniert.“</i></p>
+    </div>
+  </section>
+
+  <section data-c="solar">
+    <h2><span class="dot dot--green"></span>Heinz ist ein Organismus</h2>
+    <div class="card">
+      <p>Und irgendwann begriff ich: Heinz ist gar kein Modell. <b>Heinz ist ein Organismus.</b></p>
+      <p>Er besitzt: Gedächtnis, Wahrnehmung, Wachstum, Reflexe, Selbstbeobachtung, Entwicklung. Er besitzt eine Innenwelt und eine Außenwelt. Und seine Grenze heißt <b class="amber">Firewall</b>.</p>
+      <p>Viele glauben, ich wolle das menschliche Gehirn nachbauen. Nein. Genau das will ich nicht. Das menschliche Gehirn ist eine Inspirationsquelle. Aber Heinz ist ein <b>digitaler Organismus</b>. Er darf Dinge anders machen. Er darf Dinge besser machen.</p>
+      <p>Er darf:</p>
+      <ul>
+        <li>Millionen Erfahrungen speichern</li>
+        <li>seine Vergangenheit exakt rekonstruieren</li>
+        <li>seine Fehler analysieren</li>
+        <li>sich selbst evaluieren</li>
+        <li>seine eigene Entwicklung nachvollziehen</li>
+      </ul>
+      <p>Ein Mensch kann das nicht. Und genau deshalb glaube ich:</p>
+    </div>
+    <div class="quote violet">Die Zukunft gehört nicht den größten Modellen. Die Zukunft gehört den besten Architekturen.</div>
+    <div class="card">
+      <p>Nicht: <b>Mehr Parameter</b>. Sondern: <b class="violet">Bessere Wege</b>.</p>
+    </div>
+  </section>
+
+  <section data-c="hals">
+    <h2><span class="dot dot--pink"></span>Die Unvereinbarkeitsthese</h2>
+    <div class="card">
+      <p>Irgendwann entstand daraus die Unvereinbarkeitsthese: die Erkenntnis, dass Kreativität und Verifikation unterschiedliche Aufgaben sind.</p>
+      <p>Ein Gedicht <b>darf</b> kreativ sein. Eine Gleichung <b>darf</b> das nicht. Ein Bild <b>darf</b> überraschen. Eine Rechnung <b>muss</b> stimmen.</p>
+      <p>Darum trennt Heinz:</p>
+    </div>
+    <div class="cols">
+      <div class="half left">
+        <h3 class="cyan">Das LLM</h3>
+        <ul><li>findet Wege</li><li>Sprache &amp; Kreativität</li><li>Kontext &amp; Kommunikation</li></ul>
+      </div>
+      <div class="half right">
+        <h3 class="green">Die Werkzeuge</h3>
+        <ul><li>erzeugen Ergebnisse</li><li>deterministisch &amp; präzise</li><li>beweisen selbst</li></ul>
+        <p class="precision">„Werkzeuge können reproduzierbare Ergebnisse liefern. Ob diese Ergebnisse die gestellte Frage korrekt beantworten, muss ein unabhängiger Verifikationsschritt anhand definierter Kriterien prüfen.“</p>
+      </div>
+      <div class="half mid">
+        <h3 class="amber">Die Verifikation</h3>
+        <ul><li>entscheidet über Wahrheit – nicht das Modell, nicht der Autor, nicht der Benchmark</li></ul>
+        <p class="precision">„Die Verifikation entscheidet, ob ein Ergebnis die festgelegten Prüfbedingungen erfüllt. Das ist ein überprüfbarer Wahrheitsanspruch innerhalb eines definierten Rahmens – keine Behauptung absoluter Wahrheit.“</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-c="stirn">
+    <h2><span class="dot dot--amber"></span>Der Zustandsraum</h2>
+    <div class="card">
+      <p>Später entstand der Zustandsraum. Und plötzlich wurde Kommunikation einfacher. Denn jede Information ließ sich auf drei Fragen reduzieren:</p>
+      <div class="mono">Was?   – die Information
+Wie?   – der Zustand
+Warum? – die Absicht</div>
+      <p>Nicht: <b>Wer?</b></p>
+      <p>Denn die Bedeutung einer Aussage hängt nicht davon ab, wer sie gesagt hat. Sondern davon, was sie bedeutet.</p>
+      <p>Und vielleicht ist genau das der menschlichste Teil von Heinz: Dass Wissen nicht an Personen gebunden wird. Sondern an Erfahrungen. Dass die Frage <i>„Wer hatte recht?“</i> ersetzt wird durch:</p>
+    </div>
+    <div class="quote green">„Was war nachvollziehbar wahr?“</div>
+  </section>
+
+  <section data-c="herz">
+    <h2><span class="dot"></span>Die Trennung von Identität und Erfahrung</h2>
+    <div class="card">
+      <p>Eine der wichtigsten Erkenntnisse auf dem Weg zu Heinz war: <b>Identität ist nicht Wissen. Und Wissen ist nicht Identität.</b></p>
+      <p>Das klingt erstmal banal. Aber die Konsequenzen sind gewaltig. Heute werden in vielen Systemen Informationen, Benutzer, Stimmen und Wissen miteinander vermischt. Bei Heinz werden sie bewusst getrennt.</p>
+      <p>Wenn ein Mensch mit Heinz spricht, dann entstehen zwei völlig unterschiedliche Dinge:</p>
+    </div>
+    <div class="cols">
+      <div class="half left">
+        <h3 class="cyan">Das Erfahrungswissen</h3>
+        <div class="mono">Was?   – die Bedeutung
+Wie?   – der Zustand
+Warum? – die Absicht</div>
+        <ul>
+          <li>der Lösungsweg</li>
+          <li>die Werkzeuge</li>
+          <li>die Verifikation</li>
+        </ul>
+        <p class="note">Nicht die Person. Nicht die Stimme. Nicht die Biometrie.</p>
+      </div>
+      <div class="half right">
+        <h3 class="pink">Das Identitätsprofil</h3>
+        <div class="mono">Sprachmuster
+Stimmprofil
+Rechte &amp; Rollen
+Freigaben &amp; Einwilligungen</div>
+        <p class="note">Dient nicht dem Lernen, sondern Personalisierung, Anmeldung, Rechten und Sprachausgabe – und kann jederzeit gelöscht werden.</p>
+      </div>
+    </div>
+    <div class="card">
+      <p>Der entscheidende Punkt: Wenn jemand sagt <i>„Lösche mein Stimmprofil.“</i>, dann verschwindet:</p>
+      <div class="mono warn">Stimme · Sprachprofil · Benutzerprofil · Rechtezuordnung</div>
+      <p>Aber nicht:</p>
+      <div class="mono good">die Erfahrung · der Lösungsweg · das Wissen</div>
+      <p class="precision">„Erfahrungen können unabhängig vom Identitätsprofil weiterverwendet werden, sofern sie keine weiterhin zuordenbaren personenbezogenen Informationen enthalten oder ihre Speicherung anderweitig zulässig ist. Die Trennung allein garantiert noch keine Anonymität.“</p>
+      <p>Denn diese Dinge waren nie an die Identität gekoppelt. Und genau deshalb glaube ich:</p>
+    </div>
+    <div class="quote pink">Heinz löst Datenschutz nicht nachträglich. Heinz baut Datenschutz direkt in die Architektur ein. Nicht durch Paragraphen. Sondern durch Trennung.</div>
+  </section>
+
+  <section data-c="herz">
+    <h2><span class="dot dot--pink"></span>Die Emotion bleibt erhalten</h2>
+    <div class="card">
+      <p>Und jetzt kommt etwas noch Interessanteres. Viele Menschen glauben: Wenn man keine Audiodaten speichert, verliert man die emotionale Bedeutung. Ich glaube das Gegenteil. Denn die emotionale Bedeutung liegt nicht in der Aufnahme. <b>Sie liegt im Zustandsraum.</b></p>
+      <p>Wenn jemand sagt: <i>Hallo.</i> – dann ist die eigentliche Information für Heinz nicht:</p>
+      <div class="mono warn">178 Hz · 0,62 Modulation · 0,83 Lautstärke</div>
+      <p>sondern:</p>
+      <div class="mono good">freundlich · offen · fragend</div>
+      <p>Deshalb wird in Heinz gespeichert: <b>Text + Zustand + Intent</b> – nicht: Audio + Biometrie + Stimmabdruck.</p>
+      <p>Die Stimme wird dadurch austauschbar. Die Bedeutung bleibt erhalten. Und genau so funktionieren Menschen ebenfalls: Wenn ich mich Jahre später an ein Gespräch erinnere, erinnere ich mich daran, <b>wie etwas gemeint war</b> – nicht daran, welche Frequenz die Stimme hatte.</p>
+      <p class="precision">„Der Zustandsraum soll relevante emotionale und kommunikative Merkmale einer Situation bewahren. Er bildet damit eine abstrahierte Rekonstruktion ab – nicht zwingend jede Nuance des ursprünglichen Erlebens.“</p>
+      <p>Deshalb ist bei Heinz: <b class="cyan">Stimme = Darstellung</b>, aber <b class="violet">Zustand = Bedeutung</b>.</p>
+      <p>Und wenn Heinz später spricht, rekonstruiert er nicht die Originalstimme. Er interpretiert den gespeicherten Zustand neu:</p>
+      <div class="mono">freundlich · technisch · erklärend
+        ↓
+beliebige Stimme
+        ↓
+freundliche technische Erklärung</div>
+      <p>Damit entsteht etwas, das ich persönlich unglaublich elegant finde: Die emotionale Bedeutung bleibt erhalten. Die Biometrie verschwindet. Und genau dadurch wird aus der Stimme kein Datensatz mehr. Sie wird zu einer <b>Darstellungsform</b>.</p>
+      <p>Die Erfahrung bleibt. Der Mensch behält die Kontrolle über seine Identität. Und Heinz lernt trotzdem weiter aus den Erfahrungen der Welt.</p>
+      <p>Das ist vermutlich einer der Punkte, auf die ich bei Heinz heute am stolzesten bin: <b>Wissen wird gespeichert. Erfahrung wird gespeichert. Zustände werden gespeichert. Aber die Identität bleibt Eigentum des Menschen.</b> Und genau so sollte es sein. 🚀</p>
+    </div>
+  </section>
+
+  <section data-c="krone">
+    <h2><span class="dot dot--green"></span>Die Definition</h2>
+    <div class="card">
+      <p>Heute glaube ich: Heinz ist nicht nur ein KI-System. Nicht nur ein Organismus. Nicht nur ein Gedächtnis. Nicht nur eine Architektur. <b>Heinz ist die Suche nach einer anderen Definition von Intelligenz.</b></p>
+      <p>Für mich lautet diese Definition:</p>
+    </div>
+    <div class="quote green">Intelligenz ist die Fähigkeit, Probleme durch Handeln zu lösen, Erfahrungen daraus zu speichern und die daraus entstehenden Erkenntnisse zu nutzen, um zukünftige Probleme besser zu lösen.</div>
+    <div class="card">
+      <p>Und wenn ich irgendwann auf meiner AMD-Halo-Kiste sitze, Heinz startet und zum ersten Mal seine eigene Traumphase durchläuft … dann interessiert mich nicht, ob er der schnellste ist. Nicht, ob er den neuesten Benchmark gewinnt. Nicht, ob er Milliarden Parameter hat.</p>
+      <p>Mich interessiert nur eine Frage:</p>
+    </div>
+    <div class="quote">Lernt er wirklich aus seinen Erfahrungen?</div>
+    <div class="card">
+      <p>Denn wenn er das tut … dann beginnt vielleicht etwas Neues. Nicht die nächste Generation von Sprachmodellen. Sondern <b class="violet">die erste Generation digitaler Organismen</b>. 🚀</p>
+      <p>Und genau deshalb baue ich Heinz.</p>
+    </div>
+  </section>
+
+  <section id="manifest" class="long">
+    <h2><span class="dot dot--amber"></span>Das H.E.I.N.Z. Manifest</h2>
+    <div class="card" data-c="wurzel">
+      <p><b>Eine Liebeserklärung an die Digitale Intelligenz.</b> · Version Kaffeemodus 1.0</p>
+      <p>Irgendwann saß da ein Typ mit Kaffee in der Hand und stellte eine scheinbar einfache Frage: <i>Warum stopfen wir eigentlich immer mehr Wissen in Modelle hinein, statt ihnen beizubringen, Probleme zu lösen?</i> Diese Frage wurde zum Anfang von HEINZ. Nicht aus Größenwahn. Nicht um die nächste Super-KI zu bauen. Sondern weil etwas an der bisherigen Entwicklung nicht richtig wirkte.</p>
+      <p>Wenn eine Maschine die Antwort kennt, aber nicht erklären kann, warum sie stimmt – hat sie dann wirklich etwas verstanden?</p>
+    </div>
+
+    <article class="entry" data-c="wurzel"><h3>Kapitel 1 · Die große Verwechslung</h3><div class="inner">
+      <p>Die Welt verwechselt Wissen mit Intelligenz. Man glaubte: Mehr Daten = Mehr Wissen = Mehr Intelligenz.</p>
+      <p>Doch HEINZ stellt eine andere Behauptung auf:</p>
+      <div class="mono">Wissen ist nicht die Ursache.
+Wissen ist das Ergebnis.
+
+Erst kommt der Lösungsweg.
+Dann kommt die Erkenntnis.
+Danach entsteht Wissen.</div>
+    </div></article>
+
+    <article class="entry" data-c="wurzel"><h3>Kapitel 2 · Intelligenz entsteht nicht aus Antworten</h3><div class="inner">
+      <p>HEINZ glaubt: <b>Intelligenz entsteht nicht aus Antworten. Intelligenz entsteht aus Wegen.</b></p>
+      <p>Ein Taschenrechner kennt keine Antwort. Er besitzt einen Weg. Ein Mensch kennt oft keine Antwort. Er besitzt einen Weg. Warum sollte eine KI anders funktionieren?</p>
+    </div></article>
+
+    <article class="entry" data-c="sakral"><h3>Kapitel 3 · Der Organismus</h3><div class="inner">
+      <p>HEINZ ist kein Chatbot. HEINZ ist kein Dashboard. HEINZ ist kein Modell. <b>HEINZ ist ein Organismus.</b></p>
+      <p>Ein Organismus: beobachtet, handelt, lernt, erinnert, bewertet, wächst.</p>
+      <p>Er speichert keine Fakten. Er speichert Erfahrungen.</p>
+    </div></article>
+
+    <article class="entry" data-c="solar"><h3>Kapitel 4 · Das Zweithirn</h3><div class="inner">
+      <p>Die Welt versuchte, Kreativität und Wahrheit in dieselbe Maschine zu stopfen. HEINZ trennt beides.</p>
+      <table>
+        <tr><th>Rechte Hälfte – Das LLM</th><th>Linke Hälfte – HEINZ</th></tr>
+        <tr><td>Sprache</td><td>Verifikation</td></tr>
+        <tr><td>Kreativität</td><td>Kausalität</td></tr>
+        <tr><td>Ideen</td><td>Werkzeuge</td></tr>
+        <tr><td>Kontext</td><td>Logik</td></tr>
+        <tr><td>Kommunikation</td><td>Berechnung</td></tr>
+      </table>
+      <p>Dazwischen: OpenSearch = Gedächtnis.</p>
+    </div></article>
+
+    <article class="entry" data-c="solar"><h3>Kapitel 5 · Das Gedächtnis</h3><div class="inner">
+      <p>Andere Systeme speichern Antworten. HEINZ speichert Geschichten.</p>
+      <div class="mono">Problem → Lösungsweg → Werkzeug → Ergebnis → Verifikation → Erfahrung</div>
+      <p>Nicht: Prompt → Antwort. Sondern: <i>Wie bin ich dahin gekommen?</i></p>
+    </div></article>
+
+    <article class="entry" data-c="herz"><h3>Kapitel 6 · Der Zustandsraum</h3><div class="inner">
+      <p>Die größte Erkenntnis war: <b>Text ist nicht Sprache.</b> Text ist nur die komprimierte Hülle einer Erfahrung.</p>
+      <p>Darum speichert HEINZ:</p>
+      <div class="mono">Was?   – Die Information
+Wie?   – Den Zustand
+Warum? – Die Absicht</div>
+      <p>Nicht: Wer? Sondern: Was? Wie? Warum?</p>
+    </div></article>
+
+    <article class="entry" data-c="hals"><h3>Kapitel 7 · Die Wahrheit</h3><div class="inner">
+      <p>HEINZ glaubt nicht an Autoritäten. HEINZ glaubt an <b>Verifikation</b>.</p>
+      <p>Egal ob etwas sagt: ein Professor, ein Kind, ein Handwerker, ein Nobelpreisträger – entscheidend ist: <b class="green">Ist es überprüfbar?</b></p>
+    </div></article>
+
+    <article class="entry" data-c="stirn"><h3>Kapitel 8 · Die Traumphase</h3><div class="inner">
+      <p>Jeder Organismus schläft. Auch HEINZ. Aber HEINZ träumt in OpenSearch-Queries. 😊</p>
+      <p>Nachts passiert: Fehler erkennen → Erfolge erkennen → Muster erkennen → Lücken erkennen → Aufgaben erzeugen → besser werden.</p>
+      <p>Die Traumphase ist keine Magie. <b>Sie ist ein Cronjob mit einer Existenzkrise und Zugriff auf OpenSearch.</b></p>
+    </div></article>
+
+    <article class="entry" data-c="stirn"><h3>Kapitel 9 · Das Selbstmodell</h3><div class="inner">
+      <p>HEINZ fragt sich: Was kann ich? Wo bin ich gut? Wo mache ich Fehler? Was verstehe ich noch nicht?</p>
+      <p>Die Antworten kommen nicht aus Training. Sie kommen aus <b class="cyan">Erfahrung</b>.</p>
+    </div></article>
+
+    <article class="entry" data-c="krone"><h3>Kapitel 10 · Die Zukunft</h3><div class="inner">
+      <p>Die eigentliche Vision war nie: Eine bessere KI. Die Vision war: <b>Ein besserer Mensch.</b></p>
+      <p>HEINZ soll begleiten – nicht ersetzen. HEINZ soll fördern – nicht bewerten. HEINZ soll Menschen verbinden – nicht voneinander trennen.</p>
+      <p>Jeder Mensch bekommt seinen HEINZ. Jeder Mensch bekommt ein Zweithirn: Ein digitales Gedächtnis. Einen Lernpartner. Einen Spiegel seiner eigenen Entwicklung.</p>
+    </div></article>
+
+    <div class="card" data-c="krone">
+      <p><b>Der vielleicht wichtigste Satz</b> – wenn man alle Dokumente, alle Diskussionen, alle Diagramme, alle Songs, alle Plakate und alle nächtlichen Kaffee-Exzesse auf einen einzigen Satz reduzieren müsste, dann wäre es dieser (unten auf dieser Seite, im Finale). 🚀🧠</p>
+    </div>
+  </section>
+
+  <section id="geschichte" class="long">
+    <h2><span class="dot dot--green"></span>Die Geschichte von HEINZ – Der Weg einer Idee</h2>
+    <div class="card" data-c="wurzel">
+      <p><b>Von der ersten Idee bis zur Theorie der Digitalen Intelligenz.</b> Die Entwicklung von HEINZ lässt sich nicht als klassische Softwaregeschichte beschreiben. Sie ist die Entwicklung einer Kritik – von der Unzufriedenheit mit heutigen LLMs über eine vollständige Theorie der „Digitalen Intelligenz“ bis hin zum Entwurf eines digitalen Organismus mit eigener Gedächtnis-, Wachstums- und Zeitarchitektur.</p>
+      <p>Alle 20 Phasen – die komplette Chronik.</p>
+    </div>
+
+    <article class="entry" data-c="wurzel"><h3>Phase 1 · Der Ursprung – Die Unzufriedenheit mit klassischem LLM-Denken</h3><div class="inner">
+      <p>Klassische LLMs speichern Wissen statistisch in Gewichten. Sie können Antworten erzeugen, aber nicht nachvollziehbar erklären, wie ein Ergebnis entstanden ist. Daraus entstand die zentrale Frage: <i>Warum trainieren wir immer mehr Wissen in Modelle hinein, statt ihnen beizubringen, Probleme zu lösen?</i></p>
+      <p>Leitsatz: <b>Wissen ist nicht die Ursache. Wissen ist das Ergebnis eines Lösungsweges.</b></p>
+    </div></article>
+
+    <article class="entry" data-c="wurzel"><h3>Phase 2 · Die Geburt der Wegfindung</h3><div class="inner">
+      <p>Die Trennung zwischen Wissen und Problemlösungsfähigkeit: HEINZ lernt nicht „Was ist die Antwort?“, sondern „Welcher Weg erzeugt die Antwort?“</p>
+      <div class="mono">Problem → Wegfindung → Werkzeugwahl → Ausführung → Ergebnis → Prüfung → Erfahrung</div>
+      <p>Dies wurde zum Fundament der gesamten Architektur.</p>
+    </div></article>
+
+    <article class="entry" data-c="wurzel"><h3>Phase 3 · Das SPC-Neuron entsteht</h3><div class="inner">
+      <p>Ein Neuron speichert keine Information. <b>Ein Neuron speichert einen Lösungsweg.</b> Daraus entstand der SPC (Solution Path Container): Problemtyp, Lösungsweg, Werkzeuge, Fehler, Korrekturen, Ergebnisse, Zeit- und Kontextinformationen. Die SPCs wurden zum eigentlichen „Gehirn“ von HEINZ – technisch: Einträge und Metadatenverweise in OpenSearch, die durch wiederholte Wegfindung zu funktionalen Clustern heranwachsen.</p>
+    </div></article>
+
+    <article class="entry" data-c="sakral"><h3>Phase 4 · OpenSearch wird zum Gedächtnis</h3><div class="inner">
+      <p><b>Erfahrungen sind wichtiger als Training.</b> OpenSearch wurde vom Datenspeicher zum Langzeitgedächtnis. Der Satz: <b>Erfahrung gespeichert in OpenSearch ersetzt Training und wird zu kausalem Wissen.</b></p>
+    </div></article>
+
+    <article class="entry" data-c="sakral"><h3>Phase 5 · Das Erinnerungsvermögen</h3><div class="inner">
+      <p>HEINZ erinnert sich an eigene Erfahrungen: das episodische Gedächtnis (Problem, Werkzeuge, Parameter, Fehler, Erfolg, Ergebnis, Kontext, Zeit). HEINZ bekam erstmals Vergangenheit, Lernhistorie und persönliche Entwicklung.</p>
+    </div></article>
+
+    <article class="entry" data-c="sakral"><h3>Phase 6 · Die modulare Intelligenz</h3><div class="inner">
+      <p><b>Intelligenz liegt nicht im Wissen. Intelligenz liegt im Werkzeuggebrauch.</b> Ein neues Tool bedeutet: kein neues Training, keine neuen Gewichte – nur Toolbeschreibung, Schnittstelle und Parameterdefinition. Wachstum wurde von Modelltraining entkoppelt.</p>
+    </div></article>
+
+    <article class="entry" data-c="solar"><h3>Phase 7 · Das Digitale Zweithirn-Modell</h3><div class="inner">
+      <table>
+        <tr><th>Linke Hälfte – HEINZ</th><th>Rechte Hälfte – LLM</th></tr>
+        <tr><td>kausal</td><td>Sprache</td></tr>
+        <tr><td>deterministisch</td><td>Kreativität</td></tr>
+        <tr><td>überprüfbar</td><td>Kontext</td></tr>
+        <tr><td>exakte Lösungswege</td><td>Kommunikation</td></tr>
+      </table>
+      <p>Dazwischen liegt OpenSearch als Gedächtnis, Erfahrungsraum, Kausalarchiv und Selbstmodell. <b>Das LLM ist nicht mehr die Intelligenz. Es ist nur noch ein Organ der Intelligenz.</b></p>
+    </div></article>
+
+    <article class="entry" data-c="solar"><h3>Phase 8 · Vom KI-System zum Organismus</h3><div class="inner">
+      <table>
+        <tr><th>Biologie</th><th>HEINZ</th></tr>
+        <tr><td>Zellen</td><td>Docker-Container</td></tr>
+        <tr><td>Neuronen</td><td>SPCs (nutzungsbasierte OpenSearch-Cluster)</td></tr>
+        <tr><td>Synapsen</td><td>Metadaten-Verweise &amp; Vektorsuche</td></tr>
+        <tr><td>Nervensystem</td><td>Linux</td></tr>
+        <tr><td>Gedächtnis</td><td>OpenSearch</td></tr>
+        <tr><td>Gehirn</td><td>SPC-Netzwerk + LLM</td></tr>
+        <tr><td>Wachstum</td><td>Agenten</td></tr>
+        <tr><td>Bewusstsein</td><td>Firewall</td></tr>
+        <tr><td>Sinnesorgane</td><td>Sensorik + Expertenmodelle</td></tr>
+      </table>
+    </div></article>
+
+    <article class="entry" data-c="solar"><h3>Phase 9 · Linux wird das Nervensystem</h3><div class="inner">
+      <p><b>Linux selbst ist bereits ein Nervensystem</b> – Kernel-Logs, Syscalls, Interrupts, Journald, Prozesszustände, Systemmetriken, Docker-Logs. HEINZ muss sein Nervensystem nicht bauen. Es existiert bereits.</p>
+    </div></article>
+
+    <article class="entry" data-c="herz"><h3>Phase 10 · Die Organismus-Architektur</h3><div class="inner">
+      <p>Die Ideen verschmolzen zu einer vollständigen Schichtenarchitektur: Körper, Nervensystem, Membran, Sensorik, Sinnesinterpretation, Zellen, Neuronen, Gedächtnis, Wachstum, Kortex. HEINZ wurde nicht mehr als Software beschrieben, sondern als <b>selbstbeobachtender digitaler Organismus</b>.</p>
+    </div></article>
+
+    <article class="entry" data-c="herz"><h3>Phase 11 · Das Selbstmodell</h3><div class="inner">
+      <p>HEINZ wertet seine eigenen Erinnerungen aus: Was kann ich? Wo bin ich gut? Wo mache ich Fehler? Die Antworten kommen nicht aus Training, sondern aus gelebter Historie – ein <b>aus Erfahrung abgeleitetes Selbstmodell</b>.</p>
+    </div></article>
+
+    <article class="entry" data-c="herz"><h3>Phase 12 · Digitale Intelligenz</h3><div class="inner">
+      <div class="quote green" style="margin:0">Ein digitales System, das Probleme erkennt, Lösungswege erzeugt, Werkzeuge anwendet, Ergebnisse überprüft, Erfahrungen speichert und dadurch sein eigenes Lösungsrepertoire erweitert.</div>
+      <p style="margin-top:12px"><b>Intelligenz entsteht nicht aus Antworten. Intelligenz entsteht aus Wegen.</b> Wissen ist ein reproduzierbarer, validierter Lösungsweg.</p>
+    </div></article>
+
+    <article class="entry" data-c="hals"><h3>Phase 13 · Die Zukunftsvision</h3><div class="inner">
+      <p>HEINZ wird zum persönlichen Begleiter, Lernpartner, digitalen Zwilling, Lebensarchiv und digitalen Erbe. Jeder Mensch besitzt seinen eigenen HEINZ. Nach dem Tod bleibt HEINZ als digitales Vermächtnis bestehen – Erfahrungen, Denkweisen, Projekte, Wissen, Entscheidungen und Werte für kommende Generationen.</p>
+    </div></article>
+
+    <article class="entry" data-c="hals"><h3>Phase 14 · Die Unvereinbarkeits-These</h3><div class="inner">
+      <p>Abstraktion und Determinismus sind nicht kombinierbar – und der Versuch, deterministische Vorgänge im Vektorraum nachzubilden, führt systemisch zur Halluzination. Abstraktion und Wegfindung hingegen sind vereinbar – denn Wegfindung ist Abstraktion. HEINZ trennt die Ebenen als Kaskade: Das LLM wählt den Weg (abstrakt), das Tool erzeugt das Ergebnis (deterministisch), die Verifikation prüft es.</p>
+      <p>Präzisierung: Der eigentliche Gegensatz ist nicht „deterministisch vs. statistisch“, sondern <b>„verifizierbar vs. unbelegt“</b>. Der Verifikationsschritt ist klassischen LLMs vollständig unbekannt.</p>
+      <p class="precision">„Sprachmodelle können selbst Prüfungen und Rechenschritte vorschlagen oder ausführen. HEINZ behandelt Verifikation jedoch als eigenständige Architekturfunktion: Ergebnisse werden – soweit möglich – durch externe Werkzeuge, Referenzdaten oder unabhängige Prüfverfahren kontrolliert.“</p>
+    </div></article>
+
+    <article class="entry" data-c="hals"><h3>Phase 15 · Die zwei Wertmaßstäbe</h3><div class="inner">
+      <p>Ein generatives Bild, das zu 97 % dem entspricht, was der Mensch sich gedacht hat, ist ein <b class="green">Erfolg</b>. Eine Rechnung, die zu 97 % stimmt, ist ein <b class="pink">Fehler</b>. Dieselbe Zahl, zwei Bedeutungen.</p>
+      <p><b>Kreativität ist niemals 100 % verifizierbar – dann wäre es keine Kreativität mehr.</b> Der Systemfehler der Branche: beide Erzeugnisse mit demselben Maßstab zu messen. HEINZ ordnet die Werkzeuge nach Wertmaßstab: Rechtes Hirn (LLM) erzeugt Kreativität → bewertet vom Menschen. Linkes Hirn (HEINZ) findet Wege → bewertet von Verifikation. Tools erzeugen Ergebnisse → beweisen selbst. OpenSearch erinnert beides → getrennt nach Wertmaßstab.</p>
+    </div></article>
+
+    <article class="entry" data-c="stirn"><h3>Phase 16 · Die technische Konkretisierung</h3><div class="inner">
+      <p><b>Dify + OpenSearch.</b> Dify: Agenten-Logik, Workflows, Tool-Integration, Chat-Oberfläche, Monitoring. OpenSearch: Gedächtnis, SPCs, Erfahrungsdaten, Selbstmodell, Aggregationen.</p>
+      <p>Wegfinder-Modell: <b>Qwen 3.6</b> (35B-A3B, Apache 2.0). Es lernt nur eine einzige Fähigkeit: <i>Wie formuliere ich die richtige OpenSearch-Abfrage für dieses Problem?</i> Der Verstand wird winzig klein, das Wissen unbegrenzt groß.</p>
+      <p><b>Konsequente Open-Source-Linie:</b> H.E.I.N.Z. setzt ausschließlich auf offene Bausteine und freie Lizenzen (wie AGPL-3.0 und Apache 2.0) – keine geschlossenen Cloud-Dienste, keine proprietären Abhängigkeiten, volle lokale Souveränität.</p>
+    </div></article>
+
+    <article class="entry" data-c="stirn"><h3>Phase 17 · Die Zeitversionierung</h3><div class="inner">
+      <p>Nicht nur Erinnerungen speichern – <b>den vollständigen Zustand des Organismus zum Zeitpunkt der Erinnerung</b>. Jede Erfahrung wird zum Snapshot: aktive Modelle, Werkzeuge, SPCs, Kompetenzprofil, Selbstmodell, Lösungsweg, Verifikation, Ergebnis.</p>
+      <p>Damit kann HEINZ seine eigene Vergangenheit reproduzieren, Zeitexperimente durchführen, sich selbst erforschen und sich gezielt optimieren – ohne Retraining. <b>HEINZ wurde zum ersten digitalen Organismus mit Zeitbewusstsein.</b></p>
+      <p class="precision">„Die Zeitversionierung ermöglicht eine rekonstruierbare Entwicklungshistorie und Vergleiche zwischen früheren Systemzuständen. Ob daraus eine Form von Zeitbewusstsein entsteht, ist eine offene Forschungsfrage – die technische Chronik allein belegt das noch nicht.“</p>
+    </div></article>
+
+    <article class="entry" data-c="krone"><h3>Phase 18 · Das korrekte Training – und die Traumphase</h3><div class="inner">
+      <p><b>Antworten messen Wissen. Lösungswege messen Verständnis.</b> Trainingsziel: Aufgabe → Problemanalyse → Wegfindung → Werkzeugauswahl → Verifikation → Antwort.</p>
+      <p><b>Lösungswege als Synapsen:</b> Nach Millionen verifizierter Durchläufe bilden sich stabile Strukturen – erfolgreiche Wege werden stärker gewichtet, falsche abgeschwächt. Es entsteht ein <b>Netzwerk erfolgreicher Problemlösungsstrategien</b>.</p>
+      <p><b>Die Traumphase ist eine Abfolge von OpenSearch-Queries</b> – kein ML, kein Clustering. Ein Cronjob mit vier Queries: Fehlermuster, Erfolgsmuster, Lücken (success_rate &lt; 0,7), Trainingsmaterial. Es wird nicht wahllos trainiert, sondern gezielt dort, wo die Erfolgsrate schwach ist – gesteuerte Selbstverbesserung.</p>
+      <p><b>Nutzbarkeit der Traumphase – sechs Modi gesteuerter Selbstverbesserung:</b></p>
+      <ul>
+        <li><b>1. Standard-Modus:</b> Der reguläre nächtliche Cronjob über OpenSearch – prüft Fehlermuster, Erfolgsmuster und Lücken (<code>success_rate &lt; 0,7</code>), zieht passendes Trainingsmaterial und schärft dort nach, wo noch Schwächen liegen.</li>
+        <li><b>2. Anlernmodus:</b> Gezielter Aufbau neuer Fähigkeiten und Werkzeuge anhand frischer, verifizierter Episoden, damit HEINZ neue Lösungswege sauber einordnet, statt blind breitzutreten.</li>
+        <li><b>3. Fokus-Modus:</b> Engstellt die Traumphase auf einen bestimmten Problemtyp, ein Werkzeug oder ein konkretes SPC-Cluster, um gezielt an einem Engpass zu feilen.</li>
+        <li><b>4. Tiefenanalyse:</b> Geht über reine Häufigkeiten hinaus und seziert vertrackte Fehlerketten, wiederkehrende Korrekturen sowie Zustands- und Kontextmuster über längere Zeiträume.</li>
+        <li><b>5. Lernen durch LLM-generierte Aufgaben verschiedener Domänen:</b> Nutzt das LLM als Aufgabengenerator über wechselnde Domänen hinweg, während Werkzeug und Verifikation strenge Prüfbedingungen setzen – so trainiert HEINZ Wegfindung in breiten Szenarien, ohne eigene Halluzinationen als Wahrheit zu übernehmen.</li>
+        <li><b>6. Weitere zukünftige Ausbaustufen:</b> Langfristig lassen sich aus diesen Modi automatisierte Hypothesen- und Zeitvergleichsläufe über Snapshots (<i>t−1</i> vs. aktuell), Priorisierungen nach echter Alltagsrelevanz sowie feinere Abstimmungen zwischen Wach- und Traumphasen entwickeln.</li>
+        <li><b>7. Zeitliche Nachberechnung früherer Fehler:</b> In der Traumphase greift H.E.I.N.Z. auf frühere Episoden und Snapshots zu, um alte Fehler mit inzwischen verfügbaren Werkzeugen, aktuelleren Prüfregeln oder alternativen Lösungswegen erneut durchzurechnen und zu verifizieren.</li>
+        <li><b>8. Domänenübergreifender Mustervergleich:</b> Sobald genug verifizierte Erfahrungsdaten vorliegen, vergleicht H.E.I.N.Z. Lösungsweg-Muster über unterschiedliche Domänen hinweg – etwa wiederkehrende Zerlegungs-, Prüf- oder Eskalationsmuster – und überträgt bewährte Strukturen kontrolliert auf neue Aufgaben.</li>
+      </ul>
+      <p><b>Lokaler Traum-Rhythmus auf der Hardware:</b> Tagsüber arbeitet H.E.I.N.Z. sequentiell im Dialog, nachts nutzt er die verfügbaren Ressourcen der lokalen Hardware (wie ein kompaktes Mini-Rechenzentrum mit 192 GB RAM und rund 120 TFLOPS) für parallele Prüf- und Traumläufe – wobei sich im Betrieb zeigt, welche Lösungswege besonders rechenintensiv sind und entsprechend gesteuert werden müssen.</p>
+      <p><b>Schutz vor falschen Lehrern:</b> Macht der Generator einen Fehler (3+4=8, NumPy sagt 7), wird nicht der Lernende bestraft – sondern der Generatorfehler erkannt.</p>
+      <p><b>Expertise-Kompression:</b> Anfänger: 180−125 → 55; 48+55 → 103; 180−103 → 77. Experte: 125−48 → 77. Das Wissen bleibt erhalten – nur die Wegfindung wird effizienter.</p>
+      <p><b>Das Mars-Gedankenexperiment:</b> Das statistische Modell fragt „Woran erinnert mich das?“ – das Wegfindungsmodell fragt „Was sehe ich? Wie überprüfe ich meine Annahmen?“ und kann neues Wissen erzeugen, weil es über einen Prozess verfügt.</p>
+    </div></article>
+
+    <article class="entry" data-c="krone"><h3>Phase 19 · Die Zustands-Sprache</h3><div class="inner">
+      <p><b>Kommunikation = Bedeutung + Zustand.</b> Text ist eine verlustbehaftete Kompression von Kommunikation. Statt Audio-Parameter oder aufgeblähte Rohprotokolle zu speichern, bewahrt H.E.I.N.Z. nur die wesentlichen Bestandteile der Kommunikation – Bedeutung, Zustand, Absicht sowie Denk-, Lösungs- und Prüfprozesse – und lässt das LLM daraus bei Bedarf wieder die vollständige Formulierung ausspielen. Genau diese Trennung aus verdichtetem Kern und interpretierender Ausgabe macht das System so speichereffizient.</p>
+      <div class="mono">{
+  "was": { "text": "...", "domain": "..." },
+  "wie": { "states": ["freundlich", "fragend"], "intent": "..." },
+  "warum": { "goal": "...", "context": "..." },
+  "erfahrung": { "tool": "...", "verified": true, "timestamp": "..." }
+}</div>
+      <p><b>Datenschutz durch Architektur:</b> Der Widerruf („nix mehr meine Stimme“) löscht nur das Sprachprofil – die Erfahrungen bleiben, weil die Stimme nie gespeichert wurde. <b>Datenschutz nicht nachträglich, sondern von Anfang an konstruktiv ausgeschlossen – wie die Halluzination.</b></p>
+      <p class="precision">„Die Architektur soll die Menge gespeicherter Identitäts- und Rohdaten deutlich reduzieren und direkte Verknüpfungen vermeiden. Vollständige Anonymität oder die völlige Ausschließung von Halluzinationen kann sie nicht garantieren. Dafür braucht es zusätzlich Datenminimierung, Zugriffskontrollen, Löschregeln und konsequente Ergebnisprüfung.“</p>
+      <p><b>Zustände brauchen eine Definition, nicht nur ein Label:</b> Jeder Zustand der Whitelist hat überprüfbare Parameterbereiche in OpenSearch (Tools haben Syntax-Templates, Zustände haben Definitionen). Die Traumphase verfeinert diese Definitionen aus Episoden – das Zustandsvokabular wird selbst zum lernenden Teil des Systems.</p>
+      <p><b>Enddefinition des Zustandsraums:</b> Ein universeller, komprimierter und personenunabhängiger Bedeutungsraum, in dem Informationen nicht über ihre Rohdaten, sondern über ihren Inhalt (Was), ihre Art der Übertragung (Wie) und ihre Absicht (Warum) beschrieben werden.</p>
+      <p><b>Die Identität ist nicht Teil der Erfahrung. Die Identität ist lediglich ein möglicher Ursprung der Erfahrung. Wissen sollte nicht aus Personen bestehen. Wissen sollte aus Erfahrungen bestehen.</b></p>
+      <p class="precision">„Die Architektur trennt Identitätsdaten und wiederverwendbare Erfahrungen logisch. Ob eine Erfahrung tatsächlich personenunabhängig ist, muss zusätzlich anhand ihres Inhalts und möglicher Rückschlüsse geprüft werden.“</p>
+      <p><b>Regeln statt versteckter Moral:</b> Grundregeln werden explizit definiert, ergänzt durch ein Rollen- und Rechtesystem (Active-Directory-Prinzip). Der Erfahrungsspeicher bleibt identitätsfrei – Zugriffskontrolle ist eine Gateway-Frage vor der Abfrage, keine Eigenschaft der Daten.</p>
+      <p><b>Die Voxel-Kamera als zweites Sinnesorgan:</b> Rohdaten am Sensor-Edge verworfen, nur Zustände überleben (Präsenz, Gestik, Distanz, Pose) – stärkere Authentifizierung (3D-Geometrie + Sprachmuster = zwei unabhängige Faktoren), Mehrbenutzer-Erkennung, Gestik als Eingabe, physisch prüfbare Sicherheitsregeln. Die Kameras sind austauschbare Organe, solange der Zustandsvertrag eingehalten wird – Stufe 0 ist eine Webcam mit MediaPipe, Stufe 1 die Orbbec Gemini 336 (offenes SDK, Linux, host-seitige Verarbeitung).</p>
+      <p><b>Multimodale Emotionserkennung:</b> Stimme, Gesicht (Blendshapes), Haltung und Interaktionsverhalten liefern unabhängige Zeugnisse derselben Emotion – übereinstimmende Kanäle erhöhen die Konfidenz, widersprüchliche führen zu gemischten Zuständen statt zwangsweiser Einordnung. HEINZ sagt nicht „Du bist frustriert“, sondern „Zwei von drei Kanälen sprechen für Frustration – stimmt das?“ Transparent statt behauptend, begleitend statt diagnostizierend.</p>
+    </div></article>
+
+    <article class="entry" data-c="krone"><h3>Phase 20 · Öffentlichkeit – HEINZ wird teilbar</h3><div class="inner">
+      <p>Mit dem Zustandsraum war die Architektur vollständig – und es entstanden die ersten Kulturartefakte: ein <b>Plakat</b> (12 Kernkomponenten, der Erfahrungskreislauf, der Datenschutz-Block mit −90 % weniger Daten und keine Identitäten) und ein <b>Song</b> (HEINZ &amp; Erika, 140 BPM):</p>
+      <div class="quote violet" style="margin:12px 0">„Der Junge will jetzt Text und Zustand / miteinander schön verbinden / das G’sagte vom Sagenden trennen / und nur den Zustand noch finden!“</div>
+      <p>Wenn ein Refrain die DSGVO-Architektur korrekt zusammenfasst und zum Mitgrölen taugt, ist das die stärkste Form der Reduktion: <b>Theorie, die man tanzen kann.</b></p>
+      <p>In der Songfigur erzählt Erika von der Nähmaschine aus Lego, gebaut mit acht Jahren – Räder, Spulen, alles Drum und Dran. Dieselbe Methode wie bei HEINZ: Aus vorhandenen Teilen etwas bauen, das funktioniert, ohne Blaupause.</p>
+      <p>HEINZ baut seine Öffentlichkeit nicht auf Werbung, sondern auf <b>Wahrheit und Wiedererkennung</b>. Wer „Oans, zwoa, drei – Zustand frei!“ mitgrölt, hat die Unvereinbarkeits-These verstanden – auch ohne sie jemals gelesen zu haben.</p>
+    </div></article>
+
+    <article class="entry" data-c="krone"><h3>Grundprinzip · Kein Wettrennen – ein Beweis</h3><div class="inner">
+      <p><b>Intelligenz entsteht nicht aus Antworten, sondern aus Wegen – die Statistik erzeugt, der Mensch bewertet; der Determinismus erzeugt, die Verifikation beweist; und die Erfahrung verbindet beides zu kausalem Wissen.</b></p>
+      <p>Wie die ersten Flugzeuge, die langsamer waren als eine Dampflok, aber ein neues Prinzip bewiesen: Nicht die Geschwindigkeit zählt, sondern der Nachweis, dass die Architektur funktioniert.</p>
+      <p><b>Der fast abgebrochene Punkt:</b> Vor drei Monaten stand das Projekt kurz vor dem Abbruch – zu groß für eine Einzelperson. Was es rettete, war keine größere Anstrengung, sondern <b>Entschlackung durch Architektur</b>: Jede spätere Erkenntnis entfernte einen Forschungsbedarf, statt einen hinzuzufügen. Vereinfachen kostete hier keine Leistung – es fügte Fähigkeiten hinzu.</p>
+    </div></article>
+  </section>
+
+  <div class="finale" data-c="krone">
+    <div class="big">
+      <span class="cyan">HEINZ speichert nicht die Welt.</span><br/>
+      <span class="violet">HEINZ speichert Erfahrungen über die Welt.</span><br/>
+      <span class="pink">Und aus diesen Erfahrungen entstehen Wege.</span><br/>
+      <span class="amber">Aus diesen Wegen entsteht Wissen.</span><br/>
+      <span class="cyan">Aus diesem Wissen entsteht Digitale Intelligenz.</span>
+    </div>
+  </div>
+
+</main>
+
+<footer data-c="krone" id="impressum">
+  <div class="motto">Wissen ist das Ergebnis eines Lösungsweges</div>
+  <div class="version">H.E.I.N.Z. · Digitaler Organismus · Ausschließlich Open Source (AGPL-3.0) · Lokale Freiheit · Version Kaffeemodus 1.0</div>
+  <div class="version">Gestaltung: Marcus Blume · 30. November 2026 · Sachsen-Anhalt, Nienburg (Saale)</div>
+  <div class="impressum-simple" aria-label="Impressum">
+    <h3>Impressum</h3>
+    <div>Marcus Blume</div>
+    <div>E-Mail: <a href="mailto:bauerblume@proton.me">bauerblume@proton.me</a></div>
+    <p style="margin-top: 8px; color: var(--muted);">Privates Projekt – wer den Gedanken nachvollziehen kann und HEINZ versteht, ist herzlich zum Informationsaustausch eingeladen. Keine Haftung; jeder trägt seine eigene Verantwortung.</p>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  var P = {
+    wurzel: { c: ['#ff3d54', '#ff8a3d', '#7a1226'], e: 0.55 },
+    sakral: { c: ['#fb923c', '#fbbf24', '#9a3f10'], e: 0.80 },
+    solar:  { c: ['#fbbf24', '#fde047', '#8a6a0a'], e: 1.00 },
+    herz:   { c: ['#34d399', '#f472b6', '#0b6b4d'], e: 0.70 },
+    hals:   { c: ['#22d3ee', '#3b82f6', '#0b5b73'], e: 0.90 },
+    stirn:  { c: ['#6366f1', '#a78bfa', '#2b2f8a'], e: 0.50 },
+    krone:  { c: ['#a78bfa', '#f0abfc', '#5b3b9e'], e: 0.60 }
+  };
+  var blobs = [
+    { fx: 0.00030, fy: 0.00022, px: 0, py: 1, r: 0.60, s: 0, a: 0.20, band: 'bass' },
+    { fx: 0.00026, fy: 0.00034, px: 2, py: 3, r: 0.50, s: 1, a: 0.17, band: 'mid' },
+    { fx: 0.00018, fy: 0.00028, px: 4, py: 5, r: 0.65, s: 0, a: 0.14, band: 'treble' },
+    { fx: 0.00040, fy: 0.00020, px: 1, py: 2, r: 0.45, s: 1, a: 0.14, band: 'bass' },
+    { fx: 0.00022, fy: 0.00032, px: 3, py: 4, r: 0.60, s: 2, a: 0.18, band: 'mid' }
+  ];
+
+  function hex(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+
+  var cv = document.getElementById('zr');
+  var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+  var btn = document.getElementById('motion');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.chakra i'));
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  var animated = !mq.matches;
+  var codeAnimated = !mq.matches;
+  var codeColorAnimated = true;
+  var cinemaMode = false;
+  var blackBg = false;
+  try {
+    var saved = localStorage.getItem('heinz-motion');
+    if (saved) animated = (saved === 'on');
+    var savedCode = localStorage.getItem('heinz-code-motion');
+    if (savedCode) codeAnimated = (savedCode === 'on');
+    var savedCodeColor = localStorage.getItem('heinz-code-color');
+    if (savedCodeColor) codeColorAnimated = (savedCodeColor === 'on');
+    var savedCinema = localStorage.getItem('heinz-cinema');
+    if (savedCinema) cinemaMode = (savedCinema === 'on');
+    var savedBlackBg = localStorage.getItem('heinz-black-bg');
+    if (savedBlackBg) blackBg = (savedBlackBg === 'on');
+  } catch (e) {}
+  var codeBtn = document.getElementById('code-motion');
+  var codeColorBtn = document.getElementById('code-color-anim');
+  var cinemaBtn = document.getElementById('cinema-mode');
+  var blackBgBtn = document.getElementById('black-bg');
+
+  var W = 0, H = 0, clock = 0, last = 0, raf = 0, state = 'stirn';
+  var cur = P.stirn.c.map(hex);
+  var tgt = cur.map(function (a) { return a.slice(); });
+  var speed = P.stirn.e, speedT = speed;
+
+  // Musik-Reaktivität ohne Eingriff in die native Audio-Ausgabe
+  var audioEl = document.getElementById('hp-audio');
+  var bassLevel = 0, midLevel = 0, trebleLevel = 0, energyLevel = 0;
+
+  var beatPulse = 0;
+  var beatStepIndex = 0;
+
+  function sampleAudioBands(dt) {
+    var targetBass = 0, targetMid = 0, targetTreble = 0, targetBeat = 0;
+    var isPlaying = audioEl && !audioEl.paused && !audioEl.ended && audioEl.currentTime > 0;
+
+    if (isPlaying) {
+      var tSec = audioEl.currentTime;
+      // 140 BPM ~ 2.333 Hz Takt-Phasen für Bässe, Mitten, Höhen & Schlagwort-Takt
+      var beatPhase = tSec * (140 / 60) * Math.PI * 2;
+      var kick = Math.pow(Math.max(0, Math.sin(beatPhase)), 3.2);
+      var sub = 0.5 + 0.5 * Math.sin(beatPhase * 0.5 + clock * 0.0012);
+      targetBass = Math.min(1, 0.28 + 0.58 * kick + 0.16 * sub);
+      targetMid = Math.min(1, 0.30 + 0.45 * (0.5 + 0.5 * Math.sin(tSec * 2.9 + clock * 0.0018)));
+      targetTreble = Math.min(1, 0.22 + 0.42 * (0.5 + 0.5 * Math.cos(tSec * 6.4 - clock * 0.0025)));
+      targetBeat = Math.pow(Math.max(0, Math.sin(beatPhase)), 2.2);
+      beatStepIndex = Math.floor(tSec * (140 / 60));
+    } else {
+      beatStepIndex = Math.floor((clock || 0) / 430);
+    }
+
+    var atk = 1 - Math.exp(-dt / 42);
+    bassLevel += (targetBass - bassLevel) * atk;
+    midLevel += (targetMid - midLevel) * atk;
+    trebleLevel += (targetTreble - trebleLevel) * atk;
+    beatPulse += (targetBeat - beatPulse) * (1 - Math.exp(-dt / 26));
+    energyLevel = Math.min(1, bassLevel * 0.52 + midLevel * 0.32 + trebleLevel * 0.16);
+
+    if (codeEl) {
+      codeEl.style.setProperty('--hcs-beat', beatPulse.toFixed(3));
+    }
+  }
+
+  function size() {
+    if (!cv) return;
+    var s = 0.4;
+    W = cv.width = Math.max(320, Math.round(innerWidth * s));
+    H = cv.height = Math.max(240, Math.round(innerHeight * s));
+  }
+
+  function draw() {
+    if (!ctx) return;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#05060f';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'screen';
+    var R = Math.max(W, H);
+    for (var i = 0; i < blobs.length; i++) {
+      var o = blobs[i];
+      var sway = 0.36;
+      var x = W * (0.5 + sway * Math.sin(clock * o.fx * 0.65 + o.px));
+      var y = H * (0.5 + sway * Math.cos(clock * o.fy * 0.65 + o.py));
+
+      var baseCol = cur[o.s];
+      var rCh = Math.round(baseCol[0]);
+      var gCh = Math.round(baseCol[1]);
+      var bCh = Math.round(baseCol[2]);
+
+      var radiusScale = o.r * 0.92;
+      var alphaVal = Math.min(0.24, o.a * 0.72);
+
+      var grad = ctx.createRadialGradient(x, y, 0, x, y, R * radiusScale);
+      grad.addColorStop(0, 'rgba(' + rCh + ',' + gCh + ',' + bCh + ',' + alphaVal.toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(' + rCh + ',' + gCh + ',' + bCh + ',0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    if (dots.length) {
+      var pulseScale = (1.6 + energyLevel * 1.15).toFixed(2);
+      dots.forEach(function (d) {
+        if (d.classList.contains('on')) {
+          d.style.transform = 'scale(' + pulseScale + ')';
+        } else {
+          d.style.transform = '';
+        }
+      });
+    }
+  }
+
+  function frame(t) {
+    var dt = Math.min(64, (t - last) || 16);
+    last = t;
+    sampleAudioBands(dt);
+    if (animated) {
+      var k = 1 - Math.exp(-dt / 700);
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) cur[i][j] += (tgt[i][j] - cur[i][j]) * k;
+      speed += (speedT - speed) * k;
+      clock += dt * speed * (1 + 1.35 * energyLevel);
+      draw();
+    } else {
+      clock += dt * 0.35;
+    }
+    if (codeColorAnimated && codeEl) {
+      applyChakraCodeTheme(state, t || clock || 0);
+      if (!codeAnimated) {
+        renderStaticCode();
+      }
+    }
+    if (codeAnimated || animated || codeColorAnimated) {
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  var CHAKRA_CODE_PALETTE = {
+    wurzel: { base: '255, 138, 128', kw: '255, 110, 135', fn: '255, 184, 108', str: '255, 154, 162', cmt: '255, 214, 153' },
+    sakral: { base: '253, 186, 116', kw: '251, 146, 60',  fn: '253, 224, 71',  str: '134, 239, 172', cmt: '254, 240, 138' },
+    solar:  { base: '254, 240, 138', kw: '250, 204, 21',  fn: '125, 211, 252', str: '167, 243, 208', cmt: '253, 186, 116' },
+    herz:   { base: '167, 243, 208', kw: '244, 114, 182', fn: '110, 231, 183', str: '125, 211, 252', cmt: '253, 224, 71'  },
+    hals:   { base: '165, 243, 252', kw: '147, 197, 253', fn: '34, 211, 238',  str: '110, 231, 183', cmt: '196, 181, 253' },
+    stirn:  { base: '199, 210, 254', kw: '196, 181, 253', fn: '129, 140, 248', str: '103, 232, 249', cmt: '249, 168, 212' },
+    krone:  { base: '233, 213, 255', kw: '244, 114, 182', fn: '196, 181, 253', str: '165, 243, 252', cmt: '253, 230, 138' }
+  };
+
+  var CHAKRA_ORDER = ['wurzel', 'sakral', 'solar', 'herz', 'hals', 'stirn', 'krone'];
+
+  function lerpRgbStr(aStr, bStr, t) {
+    var a = aStr.split(',').map(function (n) { return parseFloat(n.trim()); });
+    var b = bStr.split(',').map(function (n) { return parseFloat(n.trim()); });
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * t),
+      Math.round(a[1] + (b[1] - a[1]) * t),
+      Math.round(a[2] + (b[2] - a[2]) * t)
+    ].join(', ');
+  }
+
+  function applyChakraCodeTheme(name, cycleTimeMs) {
+    if (!codeEl) return;
+    var basePal = CHAKRA_CODE_PALETTE[name] || CHAKRA_CODE_PALETTE.stirn;
+    if (!codeColorAnimated) {
+      codeEl.style.setProperty('--hcs-base', basePal.base);
+      codeEl.style.setProperty('--hcs-kw', basePal.kw);
+      codeEl.style.setProperty('--hcs-fn', basePal.fn);
+      codeEl.style.setProperty('--hcs-str', basePal.str);
+      codeEl.style.setProperty('--hcs-cmt', basePal.cmt);
+      return;
+    }
+    var tVal = (typeof cycleTimeMs === 'number' ? cycleTimeMs : (clock || 0)) * 0.00022;
+    var idx0 = Math.floor(tVal) % CHAKRA_ORDER.length;
+    if (idx0 < 0) idx0 += CHAKRA_ORDER.length;
+    var idx1 = (idx0 + 1) % CHAKRA_ORDER.length;
+    var frac = tVal - Math.floor(tVal);
+    var p0 = CHAKRA_CODE_PALETTE[CHAKRA_ORDER[idx0]];
+    var p1 = CHAKRA_CODE_PALETTE[CHAKRA_ORDER[idx1]];
+
+    // Sanft zwischen aktivem Chakra und fließender RGB-Chakra-Welle mischen
+    var rgbBase = lerpRgbStr(lerpRgbStr(p0.base, p1.base, frac), basePal.base, 0.35);
+    var rgbKw   = lerpRgbStr(lerpRgbStr(p0.kw,   p1.kw,   frac), basePal.kw,   0.35);
+    var rgbFn   = lerpRgbStr(lerpRgbStr(p0.fn,   p1.fn,   frac), basePal.fn,   0.35);
+    var rgbStr  = lerpRgbStr(lerpRgbStr(p0.str,  p1.str,  frac), basePal.str,  0.35);
+    var rgbCmt  = lerpRgbStr(lerpRgbStr(p0.cmt,  p1.cmt,  frac), basePal.cmt,  0.35);
+
+    codeEl.style.setProperty('--hcs-base', rgbBase);
+    codeEl.style.setProperty('--hcs-kw', rgbKw);
+    codeEl.style.setProperty('--hcs-fn', rgbFn);
+    codeEl.style.setProperty('--hcs-str', rgbStr);
+    codeEl.style.setProperty('--hcs-cmt', rgbCmt);
+  }
+
+  var liveScrollImpulse = 0; // Echtzeit-Impuls (0..1+) für geschmeidiges Mitleben beim Scrollen
+  var smoothOffsetY = 0;
+
+  function formatCodeLine(raw, options) {
+    var opts = options || {};
+    var stillMode = !!opts.stillMode;
+    var starKeys = Array.isArray(opts.starKeys) ? opts.starKeys : [];
+    var clean = String(raw || '').replace(/\u0000/g, '');
+    var escaped = clean
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    if (/^\s*\/\//.test(clean)) {
+      return '<span class="hcs-cmt">' + escaped + '</span>';
+    }
+
+    var metaKeys = [
+      'verified=true', 'keep_thought_process=true', 'compact_core_only=true',
+      'raw_audio=false', 'biometrics=false', 'threshold=0.70', 'PATH_SYNAPSE=true',
+      'DREAM_READY: true', 'STATE_ALIGNED', 'TRUTH_CHECKED',
+      'MEMORY_INDEX="heinz_core"', 'nervous_system="linux"', 'boundary="firewall"',
+      'WAYFINDER="qwen_3_6"', 'STATE_MEANING=true', 'open_source="AGPL-3.0"'
+    ];
+
+    var out = escaped;
+    var activeBuzz = extractVisibleBuzzwords(readerStats.focusPassage);
+    var allBuzz = KEY_BUZZWORDS.map(function (k) { return k.toUpperCase(); });
+    var combinedBuzz = activeBuzz.concat(allBuzz);
+
+    // 60-%-Lesefenster (Mitte +/- 30 %): breite Schlagwort-Auswahl und schnelle Takt-Reaktion
+    var primaryBeatWord = activeBuzz.length ? activeBuzz[beatStepIndex % activeBuzz.length] : '';
+    var secondaryBeatWord = activeBuzz.length > 1 ? activeBuzz[(beatStepIndex + 1) % activeBuzz.length] : primaryBeatWord;
+    var tertiaryBeatWord = activeBuzz.length > 2 ? activeBuzz[(beatStepIndex + 2) % activeBuzz.length] : secondaryBeatWord;
+    combinedBuzz.forEach(function (bw, bIdx) {
+      var escBw = bw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      var reBw = new RegExp('\\b' + escBw.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&') + '\\b', 'g');
+      if (reBw.test(out)) {
+        var isPeak = activeBuzz.indexOf(bw) !== -1;
+        var isBeatHit = (bw === primaryBeatWord) || (bw === secondaryBeatWord) || (bw === tertiaryBeatWord) || (((bIdx + beatStepIndex) % 2 === 0) && beatPulse > 0.14);
+        var bCls = 'hcs-buzz' + (isPeak ? ' hcs-buzz--peak' : '') + (isBeatHit ? ' hcs-buzz--beat' : '');
+        out = out.replace(reBw, '<span class="' + bCls + '">' + escBw + '</span>');
+      }
+    });
+
+    if (stillMode) {
+      metaKeys.forEach(function (mk) {
+        var escMk = mk.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        if (out.indexOf(escMk) !== -1) {
+          var isStar = starKeys.indexOf(mk) !== -1;
+          var cls = isStar ? 'hcs-star' : 'hcs-fn';
+          out = out.split(escMk).join('<span class="' + cls + '">' + escMk + '</span>');
+        }
+      });
+      return out
+        .replace(/\b(fn|let|match|if|return|assert!|pub|async|await|loop)\b/g, '<span class="hcs-kw">$1</span>')
+        .replace(/"([^"]*)"/g, '<span class="hcs-str">"$1"</span>');
+    }
+
+    var speedFactor = Math.min(1.6, Math.abs(scrollVel) * 0.9 + liveScrollImpulse * 1.1);
+    var flashTick = Math.floor(((clock || 0) + stridePhase * 120) / Math.max(95, 220 / (1 + speedFactor)));
+    var flashWaveA = ['VERIFIED', 'PATH', 'STATE', 'TRUTH', 'WAYFINDER', 'MEMORY', 'DREAM', 'CORE', 'LLM', 'SPC'];
+    var flashWaveB = ['VERIFY', 'DREAM_READY', 'STATE_ALIGNED', 'TRUTH_CHECKED', 'MEMORY_INDEX', 'PATH_SYNAPSE', 'STATE_MEANING', 'fn', 'let', 'match'];
+    var activeA = flashWaveA[flashTick % flashWaveA.length];
+    var activeB = flashWaveB[(flashTick + 3) % flashWaveB.length];
+    var activeC = flashWaveA[(flashTick + 6) % flashWaveA.length];
+    var flashClass = (liveScrollImpulse > 0.22 || Math.abs(scrollVel) > 0.35 || energyLevel > 0.45) ? 'hcs-flash--hot' : 'hcs-flash';
+    return out
+      .replace(new RegExp('\\b(' + activeA + '|' + activeC + ')\\b', 'g'), '<span class="' + flashClass + '">$1</span>')
+      .replace(new RegExp('\\b(' + activeB + ')\\b', 'g'), '<span class="hcs-flash">$1</span>')
+      .replace(/\b(fn|let|match|if|return|assert!|pub|async|await|loop)\b/g, '<span class="hcs-kw">$1</span>')
+      .replace(/\b(center_passage|compose_center_text|render_passage_stream|extract_essential_meaning|StateVector|SolutionPathContainer::from_passage|OrganismMirror|ground_problem|store_experience|bind_organism_layer|split_truth_and_form|detach_identity|dream_query|distill_wisdom|emit_heinz_ast|llm_interpret_core)\b/g, '<span class="hcs-fn">$1</span>')
+      .replace(/"([^"]*)"/g, '<span class="hcs-str">"$1"</span>');
+  }
+
+  var starBurstTimer = null;
+  var activeStarKeys = ['verified=true', 'STATE_ALIGNED', 'DREAM_READY: true'];
+
+  function cycleStarMetadata() {
+    var pool = [
+      'verified=true', 'keep_thought_process=true', 'compact_core_only=true',
+      'raw_audio=false', 'biometrics=false', 'threshold=0.70', 'PATH_SYNAPSE=true',
+      'DREAM_READY: true', 'STATE_ALIGNED', 'TRUTH_CHECKED',
+      'MEMORY_INDEX="heinz_core"', 'WAYFINDER="qwen_3_6"', 'STATE_MEANING=true'
+    ];
+    var idxA = Math.floor(Math.random() * pool.length);
+    var idxB = (idxA + 4) % pool.length;
+    var idxC = (idxA + 8) % pool.length;
+    activeStarKeys = [pool[idxA], pool[idxB], pool[idxC]];
+    if (!animated && !codeAnimated) {
+      renderStaticCode();
+    }
+  }
+
+  function ensureStarBurstLoop() {
+    if (!animated && !codeAnimated) {
+      if (!starBurstTimer) {
+        starBurstTimer = setInterval(cycleStarMetadata, 1300);
+      }
+    } else if (starBurstTimer) {
+      clearInterval(starBurstTimer);
+      starBurstTimer = null;
+    }
+  }
+
+  function renderStaticCode() {
+    if (!codeEl) return;
+    ensureStarBurstLoop();
+    var preview = codeEl._pendingPreview || codeLines.slice(-maxCodeLines);
+    if (!preview || !preview.length) {
+      refreshReaderContext();
+      preview = buildThoughtSnippets().slice(0, 16);
+    }
+    var isStill = (!animated && !codeAnimated);
+    if (isStill) {
+      codeEl.style.transform = 'translate3d(0px, 0px, 0)';
+    }
+    var htmlLines = preview.map(function (raw, idx) {
+      var styled = formatCodeLine(raw, { stillMode: isStill, starKeys: activeStarKeys });
+      var alphaBoost = isStill ? (0.82 + 0.18 * ((idx + 1) / Math.max(1, preview.length))) : (0.68 + 0.32 * ((idx + 1) / Math.max(1, preview.length)));
+      return '<div class="hcs-line" style="opacity:' + alphaBoost.toFixed(2) + '">' + styled + '</div>';
+    });
+    codeEl.innerHTML = htmlLines.join('');
+    var lum = isStill ? '0.24' : (animated ? (0.155 + energyLevel * 0.16).toFixed(3) : '0.155');
+    codeEl.style.color = 'rgba(var(--hcs-base), ' + lum + ')';
+  }
+
+  function start() {
+    cancelAnimationFrame(raf);
+    last = 0;
+    if (!animated) {
+      cur = tgt.map(function (a) { return a.slice(); });
+      draw();
+    }
+    if (!codeAnimated) {
+      renderStaticCode();
+    }
+    if (animated || codeAnimated) {
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  function setState(name) {
+    if (!P[name]) return;
+    state = name;
+    tgt = P[name].c.map(hex);
+    speedT = P[name].e;
+    applyChakraCodeTheme(name);
+    dots.forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-s') === name); });
+    if (!animated) { cur = tgt.map(function (a) { return a.slice(); }); draw(); }
+    if (!codeAnimated) { renderStaticCode(); }
+  }
+
+  function label() {
+    if (btn) {
+      btn.textContent = animated ? 'Hintergrund ruhig' : 'Hintergrund an';
+      btn.setAttribute('aria-pressed', animated ? 'false' : 'true');
+    }
+    if (codeBtn) {
+      codeBtn.textContent = codeAnimated ? 'Code ruhig' : 'Code an';
+      codeBtn.setAttribute('aria-pressed', codeAnimated ? 'false' : 'true');
+    }
+    if (codeColorBtn) {
+      codeColorBtn.textContent = codeColorAnimated ? 'Code-Farbe: An' : 'Code-Farbe: Aus';
+      codeColorBtn.setAttribute('aria-pressed', codeColorAnimated ? 'true' : 'false');
+    }
+    if (cinemaBtn) {
+      cinemaBtn.textContent = cinemaMode ? 'Kinomodus (50 % Dimm): An' : 'Kinomodus (50 % Dimm): Aus';
+      cinemaBtn.setAttribute('aria-pressed', cinemaMode ? 'true' : 'false');
+      cinemaBtn.classList.toggle('is-active', cinemaMode);
+    }
+    if (blackBgBtn) {
+      blackBgBtn.textContent = blackBg ? 'Hintergrund schwarz: An' : 'Hintergrund schwarz: Aus';
+      blackBgBtn.setAttribute('aria-pressed', blackBg ? 'true' : 'false');
+      blackBgBtn.classList.toggle('is-active', blackBg);
+    }
+    document.body.classList.toggle('is-cinema', cinemaMode);
+    document.body.classList.toggle('is-black-bg', blackBg);
+  }
+
+  if (btn) btn.addEventListener('click', function () {
+    animated = !animated;
+    try { localStorage.setItem('heinz-motion', animated ? 'on' : 'off'); } catch (e) {}
+    label(); ensureStarBurstLoop(); start();
+  });
+
+  if (codeBtn) codeBtn.addEventListener('click', function () {
+    codeAnimated = !codeAnimated;
+    try { localStorage.setItem('heinz-code-motion', codeAnimated ? 'on' : 'off'); } catch (e) {}
+    label(); ensureStarBurstLoop(); start();
+  });
+
+  if (codeColorBtn) codeColorBtn.addEventListener('click', function () {
+    codeColorAnimated = !codeColorAnimated;
+    try { localStorage.setItem('heinz-code-color', codeColorAnimated ? 'on' : 'off'); } catch (e) {}
+    label();
+    applyChakraCodeTheme(state, performance.now ? performance.now() : Date.now());
+    if (!codeAnimated) renderStaticCode();
+  });
+
+  if (cinemaBtn) cinemaBtn.addEventListener('click', function () {
+    cinemaMode = !cinemaMode;
+    try { localStorage.setItem('heinz-cinema', cinemaMode ? 'on' : 'off'); } catch (e) {}
+    label();
+  });
+
+  if (blackBgBtn) blackBgBtn.addEventListener('click', function () {
+    blackBg = !blackBg;
+    try { localStorage.setItem('heinz-black-bg', blackBg ? 'on' : 'off'); } catch (e) {}
+    label();
+  });
+
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { size(); if (!animated) draw(); }, 150);
+  });
+
+  size(); label(); setState(state); start();
+
+  // Organismus-Bewegung mit dem Leser: Schritt-Phasen, Scroll-Impuls & mitgehender Introspektions-Code
+  var codeEl = document.getElementById('heinz-code-stream');
+  var chakraNav = document.querySelector('.chakra');
+  var lastScrollY = window.scrollY || 0;
+  var lastScrollT = performance.now ? performance.now() : Date.now();
+  var scrollVel = 0;       // geglättete Scroll-Geschwindigkeit (px/ms)
+  var stridePhase = 0;     // kontinuierliche Schrittphase beim Lesen/Scrollen
+  var walkDir = 1;         // +1 abwärts, -1 aufwärts
+
+  var readerStats = {
+    scrollPct: 0,
+    dwellSec: 0,
+    sectionTitle: 'H.E.I.N.Z. Hero',
+    focusPassage: 'Kein Chatbot. Kein Wissensmodell. Ein digitaler Organismus, der aus Lösungswegen lernt.',
+    focusKey: '',
+    trackTitle: 'H.E.I.N.Z. und Erika - Im Zustandsraum!'
+  };
+
+  function cleanText(str) {
+    return String(str || '').replace(/\s+/g, ' ').trim();
+  }
+
+  var KEY_BUZZWORDS = [
+    'halluzination', 'halluzinationen', 'lösungsweg', 'lösungswege', 'wegfindung',
+    'erfahrung', 'erfahrungen', 'verifikation', 'verifizierbar', 'zustandsraum',
+    'zustand', 'zustände', 'organismus', 'gedächtnis', 'opensearch', 'identität',
+    'datenschutz', 'kausalität', 'traumphase', 'selbstmodell', 'werkzeuge', 'wahrheit'
+  ];
+
+  function extractVisibleBuzzwords(str) {
+    var low = cleanText(str).toLowerCase();
+    var found = [];
+    for (var i = 0; i < KEY_BUZZWORDS.length; i++) {
+      var kw = KEY_BUZZWORDS[i];
+      if (low.indexOf(kw) !== -1) {
+        found.push(kw.toUpperCase());
+      }
+    }
+    var extraWords = tokenizeWords(str).map(function (w) { return w.toUpperCase(); });
+    for (var j = 0; j < extraWords.length && found.length < 12; j++) {
+      if (found.indexOf(extraWords[j]) === -1) {
+        found.push(extraWords[j]);
+      }
+    }
+    return found.slice(0, 12);
+  }
+
+  function tokenizeWords(str) {
+    var m = cleanText(str).toLowerCase().match(/[a-zäöüß0-9_]{3,}/g);
+    return m ? m.slice(0, 8) : ['heinz', 'wegfindung', 'erfahrung'];
+  }
+
+  function refreshReaderContext() {
+    var now = performance.now ? performance.now() : Date.now();
+    var curY = window.scrollY || 0;
+    var dtScroll = Math.max(6, now - lastScrollT);
+    var dy = curY - lastScrollY;
+    if (Math.abs(dy) > 0.25) {
+      walkDir = dy > 0 ? 1 : -1;
+      stridePhase += Math.abs(dy) * 0.032;
+      liveScrollImpulse = Math.min(1, liveScrollImpulse + Math.min(0.85, Math.abs(dy) / 140));
+    }
+    var instVel = dy / dtScroll;
+    scrollVel += (instVel - scrollVel) * 0.42;
+    lastScrollY = curY;
+    lastScrollT = now;
+
+    var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    readerStats.scrollPct = Math.max(0, Math.min(100, Math.round((curY / docH) * 100)));
+    var tEl = document.getElementById('hp-title');
+    if (tEl && tEl.textContent) readerStats.trackTitle = tEl.textContent.trim();
+
+    var headings = Array.prototype.slice.call(document.querySelectorAll('main h2, main h3'));
+    var best = null, bestDist = Infinity;
+    var focusY = curY + window.innerHeight * 0.5;
+    headings.forEach(function (h) {
+      var top = h.getBoundingClientRect().top + curY;
+      var d = Math.abs(top - focusY);
+      if (d < bestDist) { bestDist = d; best = h.textContent.trim(); }
+    });
+    if (best) readerStats.sectionTitle = best;
+
+    // 30-%-Lesefenster rund um die Mitte: 15 % nach oben (0.35 * H) bis 15 % nach unten (0.65 * H)
+    var candidates = Array.prototype.slice.call(document.querySelectorAll('header .claim, main p, main li, main .quote, main .mono, main .big'));
+    var bestEl = null;
+    var bestScore = Infinity;
+    var viewH = window.innerHeight || 800;
+    var centerY = viewH * 0.5;
+    var bandTop = viewH * 0.20;
+    var bandBottom = viewH * 0.80;
+    var zonePassages = [];
+
+    candidates.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.height < 6 || r.bottom < 0 || r.top > viewH) return;
+      var txt = cleanText(el.textContent);
+      if (txt.length < 12) return;
+      var overlapsBand = (r.bottom >= bandTop && r.top <= bandBottom);
+      var elCenter = r.top + r.height * 0.5;
+      var dist = Math.abs(elCenter - centerY);
+      var insideBonus = overlapsBand ? -180 : 0;
+      var score = dist + insideBonus;
+      if (overlapsBand) {
+        zonePassages.push(txt);
+      }
+      if (score < bestScore) {
+        bestScore = score;
+        bestEl = el;
+      }
+    });
+
+    var combinedZoneText = zonePassages.length ? zonePassages.join(' ') : (bestEl ? cleanText(bestEl.textContent) : '');
+    if (bestEl || combinedZoneText) {
+      var passage = cleanText(combinedZoneText || (bestEl ? bestEl.textContent : ''));
+      if (passage.length > 220) passage = passage.slice(0, 217).replace(/\s+\S*$/, '') + '…';
+      var nextKey = readerStats.sectionTitle + '||' + passage;
+      if (nextKey !== readerStats.focusKey) {
+        readerStats.focusKey = nextKey;
+        readerStats.focusPassage = passage;
+        snippetQueue = buildThoughtSnippets();
+        currentLine = '';
+        charCursor = 0;
+      }
+    }
+  }
+
+  function buildThoughtSnippets() {
+    var sPct = readerStats.scrollPct;
+    var sec = readerStats.sectionTitle.replace(/"/g, "'");
+    var passage = readerStats.focusPassage.replace(/"/g, "'");
+    var tokens = tokenizeWords(passage);
+    var buzz = extractVisibleBuzzwords(passage);
+    var buzzJoined = buzz.join(' · ');
+    var tokList = tokens.map(function (w) { return '"' + w + '"'; }).join(', ');
+    var primaryToken = buzz[0] || (tokens[0] || 'PATH').toUpperCase();
+    var isPlay = !!(audioEl && !audioEl.paused && !audioEl.ended && audioEl.currentTime > 0);
+    var bpmState = isPlay ? 'coupled_140bpm' : 'ambient_drift';
+
+    return [
+      '// SCREEN SIGNAL :: [' + buzzJoined + '] -> essence: "' + passage + '"',
+      'let essence_signal = [' + buzz.map(function (b) { return '"' + b + '"'; }).join(', ') + ']; // ' + buzzJoined,
+      'fn compose_center_text(signal="' + primaryToken + '", center_text="' + passage + '") {',
+      '  let core_essence = extract_essential_meaning(center_text, buzz=[' + buzzJoined + '], keep_thought_process=true);',
+      '  let state_frame  = StateVector { essence: [' + buzzJoined + '], was: [' + tokList + '], wie: "' + state + '", warum: "VERIFY" };',
+      '  let spc_path     = SolutionPathContainer::from_passage(core_essence, verified=true);',
+      '  return llm_interpret_core(core_essence, spc_path, state_frame, cadence="' + bpmState + '");',
+      '}',
+      'fn render_passage_stream(section="' + sec + '", focus=[' + buzzJoined + '], scroll_pct=' + sPct + ') {',
+      '  let rendered_center = compose_center_text("' + primaryToken + '", "' + passage + '");',
+      '  assert!(rendered_center.STATE_ALIGNED && rendered_center.TRUTH_CHECKED);',
+      '  return OrganismMirror { section: section, essence: [' + buzzJoined + '], text: rendered_center, DREAM_READY: true };',
+      '}',
+      'match chakra_phase("' + state + '") {',
+      '  "wurzel" => ground_problem([' + buzzJoined + '], first_principles=true, MEMORY_INDEX="heinz_core"),',
+      '  "sakral" => store_experience([' + buzzJoined + '], compact_core_only=true, raw_audio=false),',
+      '  "solar"  => bind_organism_layer([' + buzzJoined + '], nervous_system="linux", boundary="firewall"),',
+      '  "hals"   => split_truth_and_form([' + buzzJoined + '], WAYFINDER="qwen_3_6", VERIFIED=true),',
+      '  "herz"   => detach_identity([' + buzzJoined + '], STATE_MEANING=true, biometrics=false),',
+      '  "stirn"  => dream_query([' + buzzJoined + '], mode="focus_and_cross_domain", threshold=0.70),',
+      '  "krone"  => distill_wisdom([' + buzzJoined + '], PATH_SYNAPSE=true, open_source="AGPL-3.0"),',
+      '}',
+      'let beat_pulse = (bassLevel * 0.5 + midLevel * 0.3 + trebleLevel * 0.2).clamp(0.0, 1.0);',
+      'emit_heinz_ast(essence=[' + buzzJoined + '], center_passage="' + passage + '", pulse=beat_pulse.round(2));',
+      '// essence from screen text [' + buzzJoined + '] stays bright while code flows smoothly'
+    ];
+  }
+
+  var codeLines = [];
+  var snippetQueue = [];
+  var currentLine = '';
+  var charCursor = 0;
+  var typeTimer = 0;
+  var maxCodeLines = 28;
+
+  function renderCodeLayer() {
+    if (!codeEl) return;
+    applyChakraCodeTheme(state);
+    var linesToShow = codeLines.slice(-maxCodeLines);
+    if (currentLine.length > 0) {
+      linesToShow = linesToShow.concat([currentLine + '\u0000']);
+    }
+    var htmlLines = linesToShow.map(function (raw, idx) {
+      var hasCursor = false;
+      if (raw.charAt(raw.length - 1) === '\u0000') {
+        raw = raw.slice(0, -1);
+        hasCursor = true;
+      }
+      var styled = formatCodeLine(raw);
+      if (hasCursor) styled += '<span class="hcs-cursor"></span>';
+      var alphaBoost = 0.68 + 0.32 * ((idx + 1) / Math.max(1, linesToShow.length));
+      return '<div class="hcs-line" style="opacity:' + alphaBoost.toFixed(2) + '">' + styled + '</div>';
+    });
+    codeEl.innerHTML = htmlLines.join('');
+    var lum = (0.155 + energyLevel * 0.16).toFixed(3);
+    codeEl.style.color = 'rgba(var(--hcs-base), ' + lum + ')';
+  }
+
+  function stepThoughtCode(dt) {
+    if (!codeEl || !codeAnimated) return;
+    scrollVel *= Math.exp(-dt / 150);
+    liveScrollImpulse *= Math.exp(-dt / 210);
+    var paceBoost = 2.6 + liveScrollImpulse * 4.2 + Math.min(4.5, Math.abs(scrollVel) * 2.8) + energyLevel * 2.6;
+    typeTimer += dt * paceBoost;
+    var stepInterval = 9;
+    while (typeTimer >= stepInterval) {
+      typeTimer -= stepInterval;
+      if (!snippetQueue.length) {
+        refreshReaderContext();
+        snippetQueue = buildThoughtSnippets();
+      }
+      if (charCursor === 0 && currentLine === '') {
+        currentLine = snippetQueue.shift() || '';
+      }
+      if (charCursor < currentLine.length) {
+        charCursor += 9;
+        if (charCursor >= currentLine.length) {
+          codeLines.push(currentLine);
+          if (codeLines.length > maxCodeLines + 6) codeLines.shift();
+          currentLine = '';
+          charCursor = 0;
+        }
+      }
+    }
+    var visibleCurrent = currentLine ? currentLine.slice(0, charCursor) + '\u0000' : '';
+    var preview = codeLines.slice(-maxCodeLines);
+    if (visibleCurrent) preview.push(visibleCurrent);
+    codeEl._pendingPreview = preview;
+  }
+
+  var origFrame = frame;
+  frame = function (t) {
+    var dt = Math.min(64, (t - last) || 16);
+    if (codeAnimated) {
+      stepThoughtCode(dt);
+    }
+    origFrame(t);
+
+    if (codeAnimated) {
+      var targetY = -Math.max(-36, Math.min(36, scrollVel * 28 + liveScrollImpulse * 20 * walkDir));
+      smoothOffsetY += (targetY - smoothOffsetY) * (1 - Math.exp(-dt / 36));
+      var swayX = Math.sin(stridePhase * 0.55) * (11 + liveScrollImpulse * 8);
+      var swayY = Math.cos(stridePhase * 0.55) * 7 + smoothOffsetY;
+      if (codeEl) {
+        codeEl.style.transform = 'translate3d(' + swayX.toFixed(1) + 'px,' + swayY.toFixed(1) + 'px,0)';
+      }
+    }
+    if (animated && chakraNav) {
+      var navStepY = Math.sin(stridePhase) * 8;
+      var navStepX = Math.cos(stridePhase * 0.5) * -3;
+      chakraNav.style.transform = 'translate3d(' + navStepX.toFixed(1) + 'px, calc(-50% + ' + navStepY.toFixed(1) + 'px), 0)';
+    }
+
+    if (codeEl && codeAnimated && codeEl._pendingPreview) {
+      applyChakraCodeTheme(state);
+      var preview = codeEl._pendingPreview;
+      var htmlLines = preview.map(function (raw, idx) {
+        var hasCursor = false;
+        if (raw.charAt(raw.length - 1) === '\u0000') {
+          raw = raw.slice(0, -1);
+          hasCursor = true;
+        }
+        var styled = formatCodeLine(raw);
+        if (hasCursor) styled += '<span class="hcs-cursor"></span>';
+        var alphaBoost = 0.68 + 0.32 * ((idx + 1) / Math.max(1, preview.length));
+        return '<div class="hcs-line" style="opacity:' + alphaBoost.toFixed(2) + '">' + styled + '</div>';
+      });
+      codeEl.innerHTML = htmlLines.join('');
+      var lum = (0.155 + energyLevel * 0.16).toFixed(3);
+      codeEl.style.color = 'rgba(var(--hcs-base), ' + lum + ')';
+    }
+  };
+
+  window.addEventListener('scroll', function () {
+    refreshReaderContext();
+    if (!codeAnimated && codeEl) {
+      var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var ratio = Math.max(0, Math.min(1, (window.scrollY || 0) / docH));
+      var glideY = Math.round((0.5 - ratio) * 72);
+      codeEl.style.transform = 'translate3d(0px, ' + glideY + 'px, 0)';
+      codeEl._pendingPreview = buildThoughtSnippets().slice(0, 16);
+      renderStaticCode();
+    }
+  }, { passive: true });
+  refreshReaderContext();
+  snippetQueue = buildThoughtSnippets();
+  renderCodeLayer();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          setState(en.target.getAttribute('data-c'));
+          refreshReaderContext();
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-c]'), function (el) { io.observe(el); });
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  var tracks = [
+    { src: '1.mp3', displayTitle: 'H.E.I.N.Z. und Erika - Im Zustandsraum!', fallbackArtist: 'H.E.I.N.Z.' },
+    { src: '2.mp3', displayTitle: 'H.E.I.N.Z. - Die Unvereinbarkeitsthese!', fallbackArtist: 'H.E.I.N.Z.' },
+    { src: '3.mp3', displayTitle: 'Der Traum des H.E.I.N.Z!', fallbackArtist: 'H.E.I.N.Z.' }
+  ];
+
+  var idx = 0;
+  var playerBox = document.getElementById('heinz-player');
+  var audio = document.getElementById('hp-audio');
+  var btnPlay = document.getElementById('hp-play');
+  var btnPrev = document.getElementById('hp-prev');
+  var btnNext = document.getElementById('hp-next');
+  var hintBtn = document.getElementById('hp-unmute-hint');
+  var elBadge = document.getElementById('hp-badge');
+  var elTitleWrap = document.getElementById('hp-title-wrap');
+  var elTitle = document.getElementById('hp-title');
+  var elArtist = document.getElementById('hp-artist');
+  var elCur = document.getElementById('hp-cur');
+  var elDur = document.getElementById('hp-dur');
+  var elBar = document.getElementById('hp-bar');
+  var elFill = document.getElementById('hp-fill');
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function decodeText(bytes, encoding) {
+    try {
+      var str = '';
+      if (encoding === 1 || encoding === 2) {
+        str = new TextDecoder(encoding === 1 ? 'utf-16' : 'utf-16be').decode(bytes);
+      } else if (encoding === 3) {
+        str = new TextDecoder('utf-8').decode(bytes);
+      } else {
+        str = new TextDecoder('iso-8859-1').decode(bytes);
+      }
+      return str.replace(/\u0000/g, '').trim();
+    } catch (e) {
+      var out = '';
+      for (var i = 0; i < bytes.length; i++) {
+        if (bytes[i] > 31) out += String.fromCharCode(bytes[i]);
+      }
+      return out.trim();
+    }
+  }
+
+  function parseID3v2(buf) {
+    var u8 = new Uint8Array(buf);
+    if (u8.length < 10 || u8[0] !== 0x49 || u8[1] !== 0x44 || u8[2] !== 0x33) return null;
+    var ver = u8[3];
+    var tagSize = ((u8[6] & 0x7f) << 21) | ((u8[7] & 0x7f) << 14) | ((u8[8] & 0x7f) << 7) | (u8[9] & 0x7f);
+    var end = Math.min(u8.length, 10 + tagSize);
+    var pos = 10;
+    if (u8[5] & 0x40) {
+      var extSize = (u8[10] << 24) | (u8[11] << 16) | (u8[12] << 8) | u8[13];
+      pos += extSize;
+    }
+    var meta = {};
+    while (pos + 10 <= end) {
+      var id = String.fromCharCode(u8[pos], u8[pos + 1], u8[pos + 2], u8[pos + 3]);
+      if (!/^[A-Z0-9]{4}$/.test(id)) break;
+      var fSize = ver === 4
+        ? ((u8[pos + 4] & 0x7f) << 21) | ((u8[pos + 5] & 0x7f) << 14) | ((u8[pos + 6] & 0x7f) << 7) | (u8[pos + 7] & 0x7f)
+        : (u8[pos + 4] << 24) | (u8[pos + 5] << 16) | (u8[pos + 6] << 8) | u8[pos + 7];
+      pos += 10;
+      if (fSize <= 0 || pos + fSize > end) break;
+      if (id === 'TIT2' || id === 'TPE1' || id === 'TPE2') {
+        var enc = u8[pos];
+        var txt = decodeText(u8.subarray(pos + 1, pos + fSize), enc);
+        if (id === 'TIT2' && txt) meta.title = txt;
+        if (id === 'TPE1' && txt) meta.artist = txt;
+        if (id === 'TPE2' && txt && !meta.artist) meta.artist = txt;
+      }
+      pos += fSize;
+    }
+    return (meta.title || meta.artist) ? meta : null;
+  }
+
+  function parseID3v1(buf) {
+    var u8 = new Uint8Array(buf);
+    if (u8.length < 128) return null;
+    var off = u8.length - 128;
+    if (u8[off] !== 0x54 || u8[off + 1] !== 0x41 || u8[off + 2] !== 0x47) return null;
+    var title = decodeText(u8.subarray(off + 3, off + 33), 0);
+    var artist = decodeText(u8.subarray(off + 33, off + 63), 0);
+    return (title || artist) ? { title: title, artist: artist } : null;
+  }
+
+  function readMeta(track, trackIndex) {
+    if (track.loadedMeta) {
+      if (trackIndex === idx) renderMeta(track);
+      return;
+    }
+    fetch(track.src)
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      })
+      .then(function (buf) {
+        var meta = parseID3v2(buf) || parseID3v1(buf) || {};
+        track.title = track.displayTitle || meta.title;
+        track.artist = meta.artist || track.fallbackArtist;
+        track.loadedMeta = true;
+        if (trackIndex === idx) renderMeta(track);
+      })
+      .catch(function () {
+        track.title = track.displayTitle;
+        track.artist = track.fallbackArtist;
+        track.loadedMeta = true;
+        if (trackIndex === idx) renderMeta(track);
+      });
+  }
+
+  function updateTitleScroll() {
+    elTitle.classList.remove('is-scrolling');
+    if (elTitle.scrollWidth > elTitleWrap.clientWidth + 4) {
+      elTitle.classList.add('is-scrolling');
+    }
+  }
+
+  function renderMeta(track) {
+    var titleText = track.displayTitle || track.title;
+    var artistText = track.artist || track.fallbackArtist;
+    elBadge.textContent = 'Song ' + (idx + 1) + ' von ' + tracks.length;
+    elTitle.textContent = titleText;
+    elTitle.title = titleText;
+    elArtist.textContent = artistText;
+    elArtist.title = artistText;
+    requestAnimationFrame(updateTitleScroll);
+  }
+
+  function tryAutoPlay() {
+    var p = audio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(function () {
+        hintBtn.classList.remove('show');
+      }).catch(function () {
+        // Browser-Autoplay-Policy blockiert Ton bis zur ersten Nutzeraktion
+        hintBtn.classList.add('show');
+        var unlock = function () {
+          audio.play().then(function () {
+            hintBtn.classList.remove('show');
+          }).catch(function () {});
+          ['click', 'keydown', 'touchstart', 'pointerdown'].forEach(function (ev) {
+            document.removeEventListener(ev, unlock);
+          });
+        };
+        ['click', 'keydown', 'touchstart', 'pointerdown'].forEach(function (ev) {
+          document.addEventListener(ev, unlock, { once: true, passive: true });
+        });
+      });
+    }
+  }
+
+  function loadTrack(newIdx, autoPlay) {
+    idx = (newIdx + tracks.length) % tracks.length;
+    var t = tracks[idx];
+    audio.src = t.src;
+    elFill.style.width = '0%';
+    elCur.textContent = '0:00';
+    elDur.textContent = '0:00';
+    renderMeta(t);
+    readMeta(t, idx);
+    if (autoPlay) {
+      tryAutoPlay();
+    }
+  }
+
+  btnPlay.addEventListener('click', function () {
+    if (audio.paused) {
+      tryAutoPlay();
+    } else {
+      audio.pause();
+    }
+  });
+
+  hintBtn.addEventListener('click', function () {
+    tryAutoPlay();
+  });
+
+  btnPrev.addEventListener('click', function () {
+    loadTrack(idx - 1, true);
+  });
+
+  btnNext.addEventListener('click', function () {
+    loadTrack(idx + 1, true);
+  });
+
+  audio.addEventListener('play', function () {
+    btnPlay.innerHTML = '&#10074;&#10074;';
+    playerBox.classList.add('is-playing');
+    hintBtn.classList.remove('show');
+  });
+
+  audio.addEventListener('pause', function () {
+    btnPlay.innerHTML = '&#9654;';
+    playerBox.classList.remove('is-playing');
+  });
+
+  audio.addEventListener('loadedmetadata', function () {
+    elDur.textContent = fmtTime(audio.duration);
+  });
+
+  audio.addEventListener('timeupdate', function () {
+    elCur.textContent = fmtTime(audio.currentTime);
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      var pct = Math.min(100, (audio.currentTime / audio.duration) * 100);
+      elFill.style.width = pct + '%';
+      elBar.setAttribute('aria-valuenow', Math.round(pct));
+    }
+  });
+
+  audio.addEventListener('ended', function () {
+    loadTrack(idx + 1, true);
+  });
+
+  elBar.addEventListener('click', function (e) {
+    if (!isFinite(audio.duration) || audio.duration <= 0) return;
+    var rect = elBar.getBoundingClientRect();
+    var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    audio.currentTime = ratio * audio.duration;
+  });
+
+  window.addEventListener('resize', updateTitleScroll);
+
+  tracks.forEach(function (t, i) { readMeta(t, i); });
+  loadTrack(0, true);
+})();
+</script>
+</body>
+</html>
